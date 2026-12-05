@@ -100,9 +100,131 @@ if(openLoveLetter){
   });
 }
 document.getElementById('anotherSurprise').addEventListener('click',revealSurprise);
+
+// Open When: five personal notes with five less-used Kaju photographs.
+const openWhenMessages = [
+  {
+    title: "Open when you want a hug",
+    description: "A little reminder that if I were there, I'd pull you into the warmest hug.",
+    photo: "assets/kaju-photo-02.jpg",
+    body: "Come here, my Kaju. Imagine me wrapping my arms around you and holding you close for as long as you need. No explanations, no questions, no need to pretend everything is okay. Just you, me, and the safest little hug. I'd gently kiss your forehead, hold your hand, and remind you that you never have to face every little thing alone. Whenever you need this hug, close your eyes and imagine me right beside you. Sending you the biggest, warmest hug in the whole world. ♡"
+  },
+  {
+    title: "Open when you're angry",
+    description: "A gentle reminder to take a breath, let the fizz settle, and remember how loved you are.",
+    photo: "assets/kaju-photo-08.jpg",
+    body: "Hey, my little soda bottle. Take a slow breath, okay? You don't have to fix everything this very second. Let the fizz settle and give yourself a little time. I am not asking you to stop feeling what you feel. I just want you to be gentle with yourself. You are allowed to have difficult moments, and you are loved through every one of them. Sending you a hug, a forehead kiss, and maybe your favourite snack. ♡"
+  },
+  {
+    title: "Open when you need a smile",
+    description: "A collection of reasons your smile is one of my favourite things.",
+    photo: "assets/kaju-photo-13.jpg",
+    body: "I wish you could see yourself the way I see you. Your smile can turn an ordinary moment into my favourite memory. The little expressions you make, the way your eyes light up, and the happiness you find in tiny things are all so precious to me. So here's your mission: smile once for yourself, once for all the lovely things waiting ahead, and one extra time because someone out here absolutely adores that smile. ♡"
+  },
+  {
+    title: "Open when you can't sleep",
+    description: "A soft goodnight message, as if I'm right there beside you.",
+    photo: "assets/kaju-photo-17.jpg",
+    body: "Close your eyes for a moment, get comfortable, and let today be done. You have done enough. You don't need to think about every little thing tonight. Imagine a quiet hug, a gentle goodnight kiss, and someone reminding you that tomorrow is a fresh start. I hope your dreams are soft, your sleep is peaceful, and you wake up feeling lighter. Goodnight, my Kaju. If I could, I'd stay right there until you drifted off. ♡"
+  },
+  {
+    title: "Open when you need to feel loved",
+    description: "A reminder that you are special, irreplaceable and my favourite person.",
+    photo: "assets/kaju-photo-19.jpg",
+    body: "You are not loved because you have to be perfect, cheerful, or strong all the time. You are loved simply because you are you. There is no second Kaju, no replacement, no duplicate. I love your little habits, your laughter, your moods, your kindness, and all the tiny things that make you who you are. I hope you never doubt how special you are to me. Out of all the people in this world, you are my favourite person to make memories with. I love you so, so much. ♡"
+  }
+];
+
+const openWhenBtn = document.getElementById('openWhenBtn');
+const openWhenModal = document.getElementById('openWhenModal');
+const openWhenGrid = document.getElementById('openWhenGrid');
+
+if (openWhenBtn && openWhenModal && openWhenGrid && !openWhenGrid.dataset.ready) {
+  openWhenMessages.forEach((note, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'open-when-envelope';
+
+    const photo = document.createElement('img');
+    photo.src = note.photo;
+    photo.alt = `Kaju photo for ${note.title}`;
+    photo.loading = 'lazy';
+
+    const seal = document.createElement('span');
+    seal.className = 'open-when-seal';
+    seal.textContent = ['♡', '୨୧', '✿', '☾', '♡'][index];
+
+    const title = document.createElement('strong');
+    title.textContent = note.title;
+
+    const prompt = document.createElement('small');
+    prompt.textContent = 'TAP TO OPEN ✧';
+
+    card.append(photo, seal, title, prompt);
+    card.addEventListener('click', () => {
+      document.getElementById('openWhenPhoto').src = note.photo;
+      document.getElementById('openWhenTitle').textContent = note.title;
+      document.getElementById('openWhenDescription').textContent = note.description;
+      document.getElementById('openWhenBody').textContent = note.body;
+      document.getElementById('openWhenMessage').hidden = false;
+      openWhenGrid.hidden = true;
+
+      const messageCard = document.getElementById('openWhenMessage');
+      const messagePhoto = document.getElementById('openWhenPhoto');
+
+      messageCard.classList.remove('open-when-revealing');
+      messagePhoto.classList.remove('open-when-photo-reveal');
+      void messageCard.offsetWidth;
+      messageCard.classList.add('open-when-revealing');
+      messagePhoto.classList.add('open-when-photo-reveal');
+
+      const panel = document.querySelector('.open-when-panel');
+      const symbols = ['♡', '✧', '✦', '୨୧', '♥'];
+      for (let i = 0; i < 14; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'open-when-floating-heart';
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = (8 + Math.random() * 84) + '%';
+        heart.style.setProperty('--heart-drift', (Math.random() * 100 - 50) + 'px');
+        heart.style.animationDelay = (Math.random() * .35) + 's';
+        panel.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), {once:true});
+      }
+
+      if (soundOn) playSparkle();
+    });
+    openWhenGrid.appendChild(card);
+  });
+  openWhenGrid.dataset.ready = '1';
+}
+
+if (openWhenBtn && openWhenModal) {
+  openWhenBtn.addEventListener('click', () => {
+    openWhenGrid.hidden = false;
+    document.getElementById('openWhenMessage').hidden = true;
+    openWhenModal.hidden = false;
+    document.body.classList.add('overlay-open');
+    if (soundOn) playSparkle();
+    sprinkleHearts();
+  });
+}
+
+document.getElementById('openWhenBack')?.addEventListener('click', () => {
+  document.getElementById('openWhenMessage').hidden = true;
+  openWhenGrid.hidden = false;
+  openWhenGrid.querySelectorAll('.open-when-envelope').forEach((card, i) => {
+    card.animate(
+      [{opacity:0, transform:'translateY(12px) scale(.96)'}, {opacity:1, transform:'translateY(0) scale(1)'}],
+      {duration:320, delay:i * 45, easing:'ease-out', fill:'both'}
+    );
+  });
+  if (soundOn) playSparkle();
+});
+
+
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
 document.querySelectorAll('.memory-overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlay(overlay.id);}));
-document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key==='ArrowRight')stepPhoto(1);if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='Escape')closeOverlay('photoLightbox');}if(e.key==='Escape'){['galleryModal','surpriseModal','loveLetterModal'].forEach(closeOverlay);}});
+document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key==='ArrowRight')stepPhoto(1);if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='Escape')closeOverlay('photoLightbox');}if(e.key==='Escape'){['galleryModal','surpriseModal','loveLetterModal','openWhenModal'].forEach(closeOverlay);}});
 
 
 // First-visit welcome moment for Mermaid and Cutipie.

@@ -26,7 +26,7 @@
 <div class="fantasy-floaters" aria-hidden="true"><span>🦋</span><span>🦄</span><span>🐬</span><span>🐧</span><span>🧜‍♀️</span><span>🦋</span><span>🐬</span></div>
 <div class="floating-decor" aria-hidden="true"><span>♡</span><span>✧</span><span>୨୧</span><span>♡</span><span>✦</span><span>♡</span></div><div class="rainbow-arc" aria-hidden="true"></div><div class="night-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>⋆</i><i>✦</i><i>✧</i></div><div class="app-shell">
 <header class="topbar"><a class="brand" href="#" aria-label="The Kaju Edition home"><span class="brand-mark">♡</span> THE KAJU EDITION</a>
-<div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
+<div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="openWhenBtn" class="icon-btn magic-action" aria-label="Open when messages" title="Little messages for every moment">💌 Open When</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
 <main><section class="reader" aria-label="Digital magazine reader">
 <button class="nav-arrow prev" id="prevBtn" aria-label="Previous page">‹</button><div class="page-stage" id="pageStage">
 <article class="mag-page cover-page" data-page="0" aria-label="Page 1, cover"><img class="full-page-image" src="assets/kaju-cover.png" alt="Original Vogue-style Kaju birthday cover"></article>
@@ -124,6 +124,27 @@
       <p class="letter-signoff">Forever yours, ♡</p>
     </article>
     <p class="letter-footer">A thousand little moments. One favourite person. ✧</p>
+  </section>
+</div>
+
+
+<div class="memory-overlay open-when-overlay" id="openWhenModal" hidden role="dialog" aria-modal="true" aria-label="Open when messages for Kaju">
+  <section class="open-when-panel">
+    <button class="overlay-close" data-close="openWhenModal" aria-label="Close Open When">×</button>
+    <p class="gallery-kicker">A LITTLE SOMETHING FOR EVERY FEELING</p>
+    <h2>Open when… ♡</h2>
+    <p class="open-when-intro">Five little envelopes, for five little moments. Always remember how loved you are.</p>
+    <div class="open-when-grid" id="openWhenGrid"></div>
+    <article class="open-when-message" id="openWhenMessage" hidden>
+      <button class="open-when-back" id="openWhenBack">← All envelopes</button>
+      <img id="openWhenPhoto" src="" alt="A special photo of Kaju">
+      <p class="gallery-kicker" id="openWhenKicker">A NOTE FOR YOU</p>
+      <h3 id="openWhenTitle"></h3>
+      <p class="open-when-description" id="openWhenDescription"></p>
+      <p class="open-when-body" id="openWhenBody"></p>
+      <p class="open-when-signoff">A little love, always. ♡</p>
+    </article>
+    <p class="open-when-footer">Made for you, my favourite person ♡</p>
   </section>
 </div>
 
