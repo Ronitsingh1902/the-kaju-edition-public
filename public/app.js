@@ -1,0 +1,105 @@
+const pages=[...document.querySelectorAll('.mag-page')];
+const titles=['VOGUE KAJU','The Eyes Tell Everything','Naturally One of a Kind','Her Little Universe','The Kaju Lookbook','Future CS in the Making','Sugar, Spice & Biscoff','Moments That Feel Like Her','The Soda Bottle Theory','Her World in Three Shades','23 Reasons We Love You','Who’s That Girl?'];
+let current=0;let deferredInstall=null;let soundOn=false;let audioCtx=null;
+const counter=document.getElementById('pageCounter'),progress=document.getElementById('progress');
+const prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn');
+function showPage(n){const old=current;current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('active',i===current);p.setAttribute('aria-hidden',i!==current)});counter.textContent=String(current+1).padStart(2,'0')+' / 12';progress.style.width=((current+1)/12*100)+'%';prev.disabled=current===0;next.disabled=current===11;document.getElementById('nextTextBtn').textContent=current===11?'BACK TO COVER ↺':'NEXT PAGE →';if(old!==current){if(soundOn)playPageChime();sprinkleHearts();}}
+function goNext(){showPage(current===11?0:current+1)}function goPrev(){showPage(current===0?0:current-1)}
+prev.addEventListener('click',goPrev);next.addEventListener('click',goNext);document.getElementById('nextTextBtn').addEventListener('click',goNext);
+const list=document.getElementById('contentsList');titles.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${t}`;b.addEventListener('click',()=>{showPage(i);document.getElementById('contentsPanel').hidden=true});list.appendChild(b)});
+document.getElementById('contentsBtn').addEventListener('click',()=>document.getElementById('contentsPanel').hidden=false);document.getElementById('closeContents').addEventListener('click',()=>document.getElementById('contentsPanel').hidden=true);
+let startX=0;const stage=document.getElementById('pageStage');stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){dx<0?goNext():goPrev()}},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goNext();if(e.key==='ArrowLeft')goPrev();if(e.key==='Escape')document.getElementById('contentsPanel').hidden=true});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').hidden=false});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').hidden=true});
+// Private edition: do not register an offline service worker or cache personal photos.
+if ('serviceWorker' in navigator) window.addEventListener('load', async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.filter(k => k.startsWith('kaju-edition')).map(k => caches.delete(k))); } } catch (_) {} });
+// Cute, lightweight Web Audio chimes. Audio starts only after the reader opts in.
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function playNotes(notes, volume=.045){try{const ctx=getAudio();const now=ctx.currentTime;notes.forEach(([freq,delay,duration],i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(volume,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);osc.connect(gain).connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+duration+.04);});}catch(e){/* Audio is an optional enhancement. */}}
+function playPageChime(){playNotes([[659.25,0,.20],[783.99,.075,.24]],.035)}
+function playSparkle(){playNotes([[987.77,0,.18],[1318.51,.09,.28],[1567.98,.17,.34]],.028)}
+function sprinkleHearts(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const stage=document.getElementById('pageStage');const bits=['♡','✧','✦','୨୧','⋆'];for(let i=0;i<9;i++){const el=document.createElement('span');el.className='heart-spark';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=(12+Math.random()*76)+'%';el.style.top=(25+Math.random()*55)+'%';el.style.setProperty('--drift',(Math.random()*90-45)+'px');el.style.animationDelay=(Math.random()*.16)+'s';stage.appendChild(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}}
+document.getElementById('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;const btn=document.getElementById('soundBtn');btn.textContent=soundOn?'♫ ON':'♫';btn.title=soundOn?'Cute page sounds: on':'Cute page sounds: off';btn.setAttribute('aria-label',soundOn?'Turn cute page sounds off':'Turn cute page sounds on');if(soundOn)playSparkle();else if(audioCtx){audioCtx.close();audioCtx=null;}});
+showPage(0);
+// Tiny "kawaii tap" interactions: hearts, stars and a soft pop on every tap/click.
+function tapPop(x,y,origin){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const layer=document.createElement('span');layer.className='tap-pop';layer.style.left=x+'px';layer.style.top=y+'px';
+  layer.innerHTML='<i>♡</i><i>✦</i><i>✧</i><i>୨୧</i>';document.body.appendChild(layer);
+  layer.addEventListener('animationend',()=>layer.remove(),{once:true});
+  if(soundOn)playTapChime();
+  if(origin && origin.animate){origin.animate([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});}
+}
+function playTapChime(){playNotes([[880,0,.10],[1174.66,.045,.16]],.022)}
+document.addEventListener('pointerdown',e=>{
+  const target=e.target.closest('button,a,[role="button"],.photo-card,.feature-photo,.polaroid,.memory-card,.contents-item');
+  if(!target)return;
+  const r=target.getBoundingClientRect();
+  tapPop(e.clientX,e.clientY,target);
+},{passive:true});
+
+
+// Kaju's interactive memory book: tap any photo for a full-screen view.
+const photoFiles = Array.from({length:19},(_,i)=>`assets/kaju-photo-${String(i+1).padStart(2,'0')}.jpg`);
+const photoCaptions = [
+  'Those eyes. That smile. That whole little universe. ♡','A little moment, a lot of magic.','Pretty without even trying.','The kind of smile that stays with you.',
+  'A memory worth keeping close.','Soft heart, brightest spark.','Main character energy, always.','A little joy, captured forever.',
+  'Some moments just feel like Kaju.','Plushie dates and the cutest discoveries.','A face full of a thousand feelings.','One of my favourite views in the world.',
+  'Effortlessly, unmistakably her.','A little sunshine in a photograph.','Pink things and a heart full of wonder.','Beautiful inside every frame.',
+  'The girl with a whole universe in her eyes.','A moment I would happily relive.','Mermaid and Cutipie, forever and always. ♡'
+];
+let lightboxIndex=0;
+const lightbox=document.getElementById('photoLightbox');
+function openPhoto(index){lightboxIndex=(index+photoFiles.length)%photoFiles.length;const img=document.getElementById('lightboxImage');img.src=photoFiles[lightboxIndex];img.alt=`Kaju memory ${lightboxIndex+1}`;document.getElementById('lightboxCaption').textContent=photoCaptions[lightboxIndex];document.getElementById('lightboxCount').textContent=`${String(lightboxIndex+1).padStart(2,'0')} / 19`;lightbox.hidden=false;document.body.classList.add('overlay-open');if(soundOn)playSparkle();}
+function closeOverlay(id){const el=document.getElementById(id);if(el){el.hidden=true;if(!document.querySelector('.memory-overlay:not([hidden])'))document.body.classList.remove('overlay-open');}}
+function stepPhoto(delta){openPhoto(lightboxIndex+delta)}
+document.querySelectorAll('.mag-page img').forEach(img=>{img.classList.add('photo-clickable');img.setAttribute('tabindex','0');img.setAttribute('role','button');img.setAttribute('aria-label',(img.alt||'Kaju photo')+' — open photo');img.addEventListener('click',()=>{const src=img.getAttribute('src')||'';const n=photoFiles.indexOf(src);openPhoto(n>=0?n:0);});img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}});});
+document.getElementById('photoPrev').addEventListener('click',()=>stepPhoto(-1));document.getElementById('photoNext').addEventListener('click',()=>stepPhoto(1));
+document.getElementById('galleryBtn').addEventListener('click',()=>{const grid=document.getElementById('galleryGrid');if(!grid.dataset.ready){photoFiles.forEach((src,i)=>{const b=document.createElement('button');b.className='gallery-thumb';b.type='button';b.innerHTML=`<img src="${src}" alt="Kaju memory ${i+1}" loading="lazy"><span>${String(i+1).padStart(2,'0')} <i>♡</i></span>`;b.addEventListener('click',()=>{closeOverlay('galleryModal');openPhoto(i);});grid.appendChild(b);});grid.dataset.ready='1';}document.getElementById('galleryModal').hidden=false;document.body.classList.add('overlay-open');if(soundOn)playSparkle();});
+const surpriseNotes=[
+ ['A little reminder','You do not have to be perfect to be extraordinary. Being wonderfully, honestly you is already everything. ♡'],
+ ['For my Main Mermaid','If the world gets too loud, remember there is a little corner of it where you are loved exactly as you are.'],
+ ['Your eyes, your magic','Your eyes tell a thousand stories. I hope every chapter ahead gives them reasons to sparkle. ✧'],
+ ['Future CS, future star','One page, one subject, one brave day at a time. I believe in the girl who keeps showing up.'],
+ ['A tiny wish','May life bring you soft mornings, pretty dresses, colourful bangles, good food and endless reasons to dance.'],
+ ['A secret truth','You make the smallest things memorable. That is one of your superpowers. Never lose it. ♡'],
+ ['Soda bottle wisdom','Even when the fizz gets big, your heart is still the sweetest part of you. Take a breath, little one.'],
+ ['One in a million','There is no second Kaju. No replacement, no duplicate. Just your lovely, irreplaceable self. ୨୧']
+];
+function revealSurprise(){const note=surpriseNotes[Math.floor(Math.random()*surpriseNotes.length)];let idx=Math.floor(Math.random()*photoFiles.length);document.getElementById('surpriseTitle').textContent=note[0];document.getElementById('surpriseMessage').textContent=note[1];const im=document.getElementById('surpriseImage');im.src=photoFiles[idx];im.alt='A surprise memory of Kaju';const modal=document.getElementById('surpriseModal');modal.hidden=false;document.body.classList.add('overlay-open');if(soundOn)playSparkle();sprinkleHearts();}
+document.getElementById('surpriseBtn').addEventListener('click',revealSurprise);document.getElementById('anotherSurprise').addEventListener('click',revealSurprise);
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
+document.querySelectorAll('.memory-overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlay(overlay.id);}));
+document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key==='ArrowRight')stepPhoto(1);if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='Escape')closeOverlay('photoLightbox');}if(e.key==='Escape'){['galleryModal','surpriseModal'].forEach(closeOverlay);}});
+
+
+// First-visit welcome moment for Mermaid and Cutipie.
+const welcomeScreen = document.getElementById('welcomeScreen');
+const welcomeEnter = document.getElementById('welcomeEnter');
+function closeWelcome(){ if(!welcomeScreen || welcomeScreen.hidden) return; welcomeScreen.classList.add('welcome-leaving'); setTimeout(()=>{welcomeScreen.hidden=true; document.body.classList.remove('overlay-open'); sprinkleHearts(); if(soundOn) playSparkle();},420); }
+if(welcomeScreen){ document.body.classList.add('overlay-open'); welcomeEnter.addEventListener('click',closeWelcome); welcomeScreen.querySelectorAll('[data-welcome-photo]').forEach(b=>b.addEventListener('click',()=>{closeWelcome(); setTimeout(()=>openPhoto(Number(b.dataset.welcomePhoto)),460);})); }
+
+// The Magic Garden: five interactive fantasy friends + a tiny butterfly quest.
+const gardenModal=document.getElementById('gardenModal');
+const gardenNotes={
+ butterfly:'A butterfly reminder: you are allowed to grow gently, change beautifully and take your time. 🦋',
+ unicorn:'A unicorn wish: may your dreams stay bigger than your doubts, and may you never lose your adorable sparkle. 🦄',
+ mermaid:'From the mermaid lagoon: keep your soft heart. It is one of the most magical things about you. 🧜‍♀️',
+ dolphin:'Dolphin delivery! Sending a wave of happy days, silly laughter and the kind of joy that bubbles over. 🐬',
+ penguin:'A tiny penguin hug: on hard days, be as kind to yourself as you are to everyone you love. 🐧'
+};
+document.getElementById('gardenBtn').addEventListener('click',()=>{gardenModal.hidden=false;document.body.classList.add('overlay-open');if(soundOn)playSparkle();});
+document.querySelectorAll('[data-creature]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.creature;document.getElementById('gardenMessage').textContent=gardenNotes[key];btn.animate([{transform:'translateY(0) rotateY(0) scale(1)'},{transform:'translateY(-12px) rotateY(18deg) scale(1.12)'},{transform:'translateY(0) rotateY(0) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});if(soundOn)playSparkle();gardenBurst(btn);}));
+function gardenBurst(origin){const r=origin.getBoundingClientRect();const symbols=['✦','♡','🫧','✨'];for(let i=0;i<9;i++){const el=document.createElement('span');el.className='magic-spark';el.textContent=symbols[i%symbols.length];el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';el.style.setProperty('--dx',(Math.random()*150-75)+'px');el.style.setProperty('--dy',(Math.random()*-130-20)+'px');document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}}
+let caught=0;const butterflyField=document.getElementById('butterflyField');
+function addButterflies(){butterflyField.innerHTML='';const positions=[['8%','14%'],['28%','48%'],['52%','12%'],['73%','50%'],['88%','15%'],['42%','65%'],['64%','28%']];positions.forEach(([left,top],i)=>{const b=document.createElement('button');b.className='catch-butterfly';b.type='button';b.textContent='🦋';b.style.setProperty('--left',left);b.style.setProperty('--top',top);b.style.animationDelay=(-i*.37)+'s';b.setAttribute('aria-label','Catch butterfly');b.addEventListener('click',()=>{if(b.dataset.caught)return;b.dataset.caught='1';b.textContent='✨';b.style.transform='scale(1.8)';b.style.opacity='.15';caught=Math.min(5,caught+1);document.getElementById('butterflyScore').textContent=caught;if(soundOn)playTapChime();if(caught>=5){document.getElementById('gardenReward').hidden=false;document.getElementById('gardenMessage').textContent='You caught five little wishes! A secret is waiting just for you. ♡';sprinkleHearts();}});butterflyField.appendChild(b);});}
+addButterflies();
+document.getElementById('gardenReward').addEventListener('click',()=>{closeOverlay('gardenModal');revealSurprise();});
+// A wish is displayed as a keepsake card for this visit; it is not uploaded or stored.
+document.getElementById('wishBtn').addEventListener('click',()=>{document.getElementById('wishModal').hidden=false;document.body.classList.add('overlay-open');});
+document.getElementById('sealWish').addEventListener('click',()=>{const field=document.getElementById('wishText');const value=field.value.trim();if(!value){field.focus();field.placeholder='Write your little wish first, Cutipie ♡';return;}const card=document.getElementById('sealedWish');card.textContent='“'+value+'”';card.hidden=false;field.disabled=true;document.getElementById('sealWish').textContent='YOUR WISH IS SAFE HERE ✦';if(soundOn)playSparkle();gardenBurst(document.getElementById('sealWish'));});
+// Subtle 3D tilt follows the pointer on larger screens; touch users get a gentle lift instead.
+if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.welcome-card,.feature-photo,.photo-pair figure,.side-photo,.surprise-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateZ(5px)`;});card.addEventListener('pointerleave',()=>{card.style.transform='';});});}
+// Escape closes the new interactive layers too.
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['gardenModal','wishModal'].forEach(closeOverlay);}});
