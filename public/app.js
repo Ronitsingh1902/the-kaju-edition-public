@@ -11,7 +11,17 @@ document.getElementById('contentsBtn').addEventListener('click',()=>document.get
 let startX=0;const stage=document.getElementById('pageStage');stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){dx<0?goNext():goPrev()}},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goNext();if(e.key==='ArrowLeft')goPrev();if(e.key==='Escape')document.getElementById('contentsPanel').hidden=true});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').hidden=false});
-document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').hidden=true});
+document.getElementById('installBtn').addEventListener('click',async()=>{
+  const btn=document.getElementById('installBtn');
+  if(deferredInstall){
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall=null;
+    btn.hidden=true;
+    return;
+  }
+  alert('To install The Kaju Edition:\n\nBrave: Open the menu (☰ or ⋮) and choose Install app or Add to Home Screen.\n\nSafari on iPhone: Tap Share, then Add to Home Screen.');
+});
 // Private edition: do not register an offline service worker or cache personal photos.
 if ('serviceWorker' in navigator) window.addEventListener('load', async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.filter(k => k.startsWith('kaju-edition')).map(k => caches.delete(k))); } } catch (_) {} });
 // Cute, lightweight Web Audio chimes. Audio starts only after the reader opts in.
@@ -68,10 +78,31 @@ const surpriseNotes=[
  ['One in a million','There is no second Kaju. No replacement, no duplicate. Just your lovely, irreplaceable self. ୨୧']
 ];
 function revealSurprise(){const note=surpriseNotes[Math.floor(Math.random()*surpriseNotes.length)];let idx=Math.floor(Math.random()*photoFiles.length);document.getElementById('surpriseTitle').textContent=note[0];document.getElementById('surpriseMessage').textContent=note[1];const im=document.getElementById('surpriseImage');im.src=photoFiles[idx];im.alt='A surprise memory of Kaju';const modal=document.getElementById('surpriseModal');modal.hidden=false;document.body.classList.add('overlay-open');if(soundOn)playSparkle();sprinkleHearts();}
-document.getElementById('surpriseBtn').addEventListener('click',revealSurprise);document.getElementById('anotherSurprise').addEventListener('click',revealSurprise);
+document.getElementById('surpriseBtn').addEventListener('click',revealSurprise);
+
+const loveLetterBtn=document.getElementById('loveLetterBtn');
+const loveLetterModal=document.getElementById('loveLetterModal');
+if(loveLetterBtn&&loveLetterModal){
+  loveLetterBtn.addEventListener('click',()=>{
+    loveLetterModal.hidden=false;
+    document.body.classList.add('overlay-open');
+    if(soundOn)playSparkle();
+    sprinkleHearts();
+  });
+}
+const openLoveLetter=document.getElementById('openLoveLetter');
+if(openLoveLetter){
+  openLoveLetter.addEventListener('click',()=>{
+    document.getElementById('letterEnvelopeStage').classList.add('opened');
+    document.getElementById('loveLetterPaper').hidden=false;
+    openLoveLetter.setAttribute('aria-expanded','true');
+    if(soundOn)playSparkle();
+  });
+}
+document.getElementById('anotherSurprise').addEventListener('click',revealSurprise);
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
 document.querySelectorAll('.memory-overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlay(overlay.id);}));
-document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key==='ArrowRight')stepPhoto(1);if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='Escape')closeOverlay('photoLightbox');}if(e.key==='Escape'){['galleryModal','surpriseModal'].forEach(closeOverlay);}});
+document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key==='ArrowRight')stepPhoto(1);if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='Escape')closeOverlay('photoLightbox');}if(e.key==='Escape'){['galleryModal','surpriseModal','loveLetterModal'].forEach(closeOverlay);}});
 
 
 // First-visit welcome moment for Mermaid and Cutipie.
