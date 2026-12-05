@@ -41,7 +41,7 @@ document.addEventListener('pointerdown',e=>{
 
 
 // Kaju's interactive memory book: tap any photo for a full-screen view.
-const photoFiles = Array.from({length:19},(_,i)=>`assets/kaju-photo-${String(i+1).padStart(2,'0')}.jpg`);
+const photoFiles = Array.from({length:19},(_,i)=>i+1).filter(n=>n!==16).map(n=>`assets/kaju-photo-${String(n).padStart(2,'0')}.jpg`);
 const photoCaptions = [
   'Those eyes. That smile. That whole little universe. ♡','A little moment, a lot of magic.','Pretty without even trying.','The kind of smile that stays with you.',
   'A memory worth keeping close.','Soft heart, brightest spark.','Main character energy, always.','A little joy, captured forever.',
@@ -103,3 +103,46 @@ document.getElementById('sealWish').addEventListener('click',()=>{const field=do
 if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.welcome-card,.feature-photo,.photo-pair figure,.side-photo,.surprise-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateZ(5px)`;});card.addEventListener('pointerleave',()=>{card.style.transform='';});});}
 // Escape closes the new interactive layers too.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){['gardenModal','wishModal'].forEach(closeOverlay);}});
+
+
+// Gentle day-to-night fantasy cycle. Readers can also switch the sky manually.
+const themeBtn = document.getElementById('themeBtn');
+let nightMode = false;
+function setNightMode(enabled) {
+  nightMode = Boolean(enabled);
+  document.body.classList.toggle('night-mode', nightMode);
+  themeBtn.textContent = nightMode ? '☀ Day' : '☾ Night';
+  themeBtn.title = nightMode ? 'Switch to daytime' : 'Switch to nighttime';
+  themeBtn.setAttribute('aria-label', themeBtn.title);
+}
+themeBtn.addEventListener('click', () => setNightMode(!nightMode));
+// A calm cycle: 2 minutes of pastel daylight, then 90 seconds of moonlit sky.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const DAY_MS = 120000, NIGHT_MS = 90000;
+  const cycle = () => { setNightMode(true); window.setTimeout(() => { setNightMode(false); window.setTimeout(cycle, DAY_MS); }, NIGHT_MS); };
+  window.setTimeout(cycle, DAY_MS);
+}
+
+// Background song: browsers require a visitor gesture before audio can start.
+// Add a properly licensed audio file at public/assets/koi-itna-khubsurat.mp3.
+const music = document.getElementById('backgroundMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+musicBtn.addEventListener('click', async () => {
+  if (!musicPlaying) {
+    try {
+      await music.play(); musicPlaying = true;
+      musicBtn.textContent = '♫ Playing'; musicBtn.title = 'Pause background song';
+      musicBtn.setAttribute('aria-label', 'Pause background song');
+    } catch (_) {
+      musicBtn.textContent = '♪ Add song';
+      musicBtn.title = 'Add the licensed song file as assets/koi-itna-khubsurat.mp3';
+      musicBtn.setAttribute('aria-label', 'Song file is not installed yet');
+      alert('To play this song, add your legally obtained audio file as public/assets/koi-itna-khubsurat.mp3, then redeploy. Tap Music again after it is added.');
+    }
+  } else {
+    music.pause(); musicPlaying = false;
+    musicBtn.textContent = '♪ Music'; musicBtn.title = 'Play background song';
+    musicBtn.setAttribute('aria-label', 'Play background song');
+  }
+});

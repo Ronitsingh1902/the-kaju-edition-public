@@ -23,3 +23,9 @@ npm run dev
 ```
 
 The production build can be checked with `npm run build`.
+
+## New atmosphere controls
+- The pastel rainbow sky drifts gently in daytime.
+- The page transitions into a moon-and-stars night palette after two minutes, stays for 90 seconds, then returns to day. The reader can switch day/night manually with the top-bar control.
+- Motion respects the device's reduced-motion preference.
+- The Music control is prepared for a licensed audio file at `public/assets/koi-itna-khubsurat.mp3`. Add that file yourself only if you have the right to use it. Visitors must tap Music to start playback because browsers block unsolicited autoplay with sound.
