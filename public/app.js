@@ -78,7 +78,40 @@ document.addEventListener('keydown',e=>{if(lightbox&&!lightbox.hidden){if(e.key=
 const welcomeScreen = document.getElementById('welcomeScreen');
 const welcomeEnter = document.getElementById('welcomeEnter');
 function closeWelcome(){ if(!welcomeScreen || welcomeScreen.hidden) return; welcomeScreen.classList.add('welcome-leaving'); setTimeout(()=>{welcomeScreen.hidden=true; document.body.classList.remove('overlay-open'); sprinkleHearts(); if(soundOn) playSparkle();},420); }
-if(welcomeScreen){ document.body.classList.add('overlay-open'); welcomeEnter.addEventListener('click',closeWelcome); welcomeScreen.querySelectorAll('[data-welcome-photo]').forEach(b=>b.addEventListener('click',()=>{closeWelcome(); setTimeout(()=>openPhoto(Number(b.dataset.welcomePhoto)),460);})); }
+if (welcomeScreen) {
+  document.body.classList.add('overlay-open');
+
+  welcomeEnter.addEventListener('click', async () => {
+    soundOn = true;
+
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.textContent = '♫ ON';
+    soundBtn.title = 'Cute page sounds: on';
+    soundBtn.setAttribute('aria-label', 'Turn cute page sounds off');
+
+    try {
+      music.currentTime = 0;
+      await music.play();
+      musicPlaying = true;
+      musicBtn.textContent = '♫ Playing';
+      musicBtn.title = 'Pause background song';
+      musicBtn.setAttribute('aria-label', 'Pause background song');
+    } catch (error) {
+      console.warn('Background music could not start:', error);
+      musicBtn.textContent = '♪ Music';
+    }
+
+    playSparkle();
+    closeWelcome();
+  });
+
+  welcomeScreen.querySelectorAll('[data-welcome-photo]').forEach(b => {
+    b.addEventListener('click', () => {
+      closeWelcome();
+      setTimeout(() => openPhoto(Number(b.dataset.welcomePhoto)), 460);
+    });
+  });
+}
 
 // The Magic Garden: five interactive fantasy friends + a tiny butterfly quest.
 const gardenModal=document.getElementById('gardenModal');
