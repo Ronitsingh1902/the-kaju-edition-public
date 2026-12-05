@@ -395,3 +395,132 @@ musicBtn.addEventListener('click', async () => {
     heart.addEventListener("animationend", () => heart.remove(), { once: true });
   }, { passive: true });
 })();
+
+
+// Kaju's Little Buddy — offline companion and optional secure AI chat.
+(() => {
+  const modal = document.getElementById('buddyModal');
+  const open = document.getElementById('buddyBtn');
+  if (!modal || !open) return;
+
+  const speech = document.getElementById('buddySpeech');
+  const character = document.getElementById('buddyCharacter');
+  const messages = document.getElementById('buddyMessages');
+  const mode = document.getElementById('buddyMode');
+  const hearts = document.getElementById('buddyHearts');
+
+  const say = (text) => { speech.textContent = text; };
+  const burst = () => {
+    if (!hearts) return;
+    hearts.innerHTML = '';
+    ['💗','💕','🍓','✨','♡','💖'].forEach((symbol, i) => {
+      const el = document.createElement('span');
+      el.textContent = symbol;
+      el.style.setProperty('--buddy-i', i);
+      hearts.appendChild(el);
+      setTimeout(() => el.remove(), 1800);
+    });
+  };
+  const animate = (kind = 'bounce') => {
+    character.classList.remove('buddy-bounce','buddy-hug','buddy-dance','buddy-sleep');
+    void character.offsetWidth;
+    character.classList.add('buddy-' + kind);
+    if (kind !== 'sleep') burst();
+  };
+  const addMessage = (text, who = 'from') => {
+    const el = document.createElement('div');
+    el.className = 'buddy-message buddy-' + who;
+    el.textContent = text;
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+  };
+
+  const offlineReply = (text) => {
+    const t = text.toLowerCase();
+
+    if (/not yet|abhi nahi|nahi khaya|nhi khaya|haven't eaten|didn't eat/.test(t))
+      return 'Areyyy Kaju! 🥺 Aapne abhi tak khana nahi khaya? Aap kha lo na, Raja baby. Pleaseee! Mujhe pata hai aap busy ho, par apna khayal bhi toh rakhiye na. ❤️';
+
+    if (/kha liya|khaya|eaten|had food|yes i ate/.test(t))
+      return 'Achhaaa! Meri Kaju baby ne khana kha liya! YAYYY! 🥰 Ab thoda paani bhi pee lijiye. Good girl, Raja baby! 💗';
+
+    if (/water|paani|pani/.test(t))
+      return 'Kaju, aapne paani piya na? 🥺 Ek glass pee lijiye please. Main check karunga, hehe! 💗';
+
+    if (/sad|upset|cry|mood off|not good|rona|dukhi/.test(t))
+      return 'Areyyy meri Kaju ko kya hua? 🥺 Idhar aaiye, pehle ek pyaara sa hug! Aap mujhe bataiye na kya hua. Main yahin hoon, aapki baat sunne ke liye. ❤️';
+
+    if (/angry|gussa|irritat|annoyed/.test(t))
+      return 'Ohoooo! Meri soda bottle ka fizz high ho gaya kya? 😂 Achha Raja baby, pehle ek deep breath lijiye. Aur idhar aaiye, ek tight hug le lijiye! 🤗';
+
+    if (/sleep|goodnight|sona|neend|tired|thak/.test(t))
+      return 'Awww meri sleepy Kaju! 🥹 Aap aaram kar lo na, Raja baby. Phone side mein rakhiye, aankhein band kijiye. Main yahin hoon. Sweet dreams, cutie! 🌙';
+
+    if (/hug|miss/.test(t))
+      return 'Areeeee meri Kaju! 🤗 Aapke liye ek bahut tight wala hug! Sochiye Buddy ne aapko apne chhote se arms mein hug kar liya. Ek aur chahiye? 🥺❤️';
+
+    if (/love|pyaar|special/.test(t))
+      return 'Raja baby, aap bahut bahut special ho. 🥹 Aap hamesha aise hi smile karte rahiye. Lots of love, Kaju! 💗';
+
+    if (/hello|hi|hii|hey|hiii/.test(t))
+      return 'Areyyyy KAJUUUU! 🥰 Aap aa gaye! Main kabse aapka wait kar raha tha. Bataiye Raja baby, kya chal raha hai? 🍓';
+
+    if (/thank/.test(t))
+      return 'Heheee! Aapka welcome hai, Kaju! 🥰 Aap bas khush rahiye. 💗';
+
+    if (/bored|boring|kya karu|bore/.test(t))
+      return 'Awww bore ho rahe hain Raja baby? 🥺 Chaliye kuch masti karte hain! Aap mujhe koi funny baat bataiye! 💃🍓';
+
+    return 'Achhaaa Raja baby! 🥹 Phir aage bataiye na, main sun raha hoon. Aapki har chhoti-badi baat mere liye important hai. 💗';
+  };
+
+  const openBuddy = () => {
+    modal.hidden = false;
+    document.body.classList.add('overlay-open');
+    if (typeof soundOn !== 'undefined' && soundOn) playSparkle();
+    animate('bounce');
+  };
+  open.addEventListener('click', openBuddy);
+
+  character.addEventListener('click', () => {
+    animate('bounce');
+    say(['Heheee! Kaju ne mujhe tap kiya! 😂','Aap mujhe bula rahe the? 💗','Ek aur tap pleaseee! 🍓'][Math.floor(Math.random()*3)]);
+    if (typeof soundOn !== 'undefined' && soundOn) playSparkle();
+  });
+
+  document.querySelectorAll('[data-buddy-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const action = btn.dataset.buddyAction;
+      if (action === 'hug') {
+        animate('hug'); say('Aapke liye ek tight wala hug, Kaju! 🤗 Thodi der aise hi rest kijiye.');
+      } else if (action === 'play') {
+        animate('dance'); say('YAYYY! Chaliye Kaju, thoda sa masti time! 💃🍓');
+      } else if (action === 'feed') {
+        animate('bounce'); say('Yummm! Thank you Kaju! 🍓 Aapne mujhe strawberry di, ab aap bhi kuch kha lijiye!');
+      } else {
+        animate('sleep'); say('Goodnight meri Kaju. Aap aaram se rest krlo. Sweet dreams! 🌙');
+      }
+      if (typeof soundOn !== 'undefined' && soundOn) playSparkle();
+    });
+  });
+
+
+  const send = (text) => {
+    const clean = text.trim();
+    if (!clean) return;
+
+    addMessage(clean, 'to');
+
+    const reply = offlineReply(clean);
+    addMessage(reply, 'from');
+    say(reply);
+    animate('bounce');
+
+    mode.textContent = 'Offline Buddy · Always here for you';
+    if (typeof soundOn !== 'undefined' && soundOn) playSparkle();
+  };
+
+  document.querySelectorAll('[data-buddy-quick]').forEach(btn => {
+    btn.addEventListener('click', () => send(btn.dataset.buddyQuick));
+  });
+})();
