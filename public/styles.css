@@ -204,3 +204,15 @@ body.night-mode .page-stage{box-shadow:0 18px 55px #05071988}
   border-radius: 10px;
 }
 
+
+/* MY KAJU FOREVER — welcome screen */
+.welcome-forever {
+  margin: 8px 0 14px;
+  color: #c45f8c;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: bold;
+  letter-spacing: .16em;
+  text-align: center;
+  text-shadow: 0 2px 10px #e9a9c455;
+}
