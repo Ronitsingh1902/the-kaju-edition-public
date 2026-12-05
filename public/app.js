@@ -524,3 +524,164 @@ musicBtn.addEventListener('click', async () => {
     btn.addEventListener('click', () => send(btn.dataset.buddyQuick));
   });
 })();
+
+
+/* THE KAJU EDITION — A NOTE FOR YOU */
+(() => {
+  const $ = id => document.getElementById(id);
+  const modal = $("dailyNoteModal");
+  const openBtn = $("dailyNoteBtn");
+  if (!modal || !openBtn || modal.dataset.ready) return;
+  modal.dataset.ready = "true";
+
+  const days = [
+    {
+      day:"Monday", title:"A Fresh Start", flower:"🌻", flowerName:"Sunflower",
+      popup:"A little sunshine for my Kaju 🌻",
+      photos:["01","02"],
+      captions:["That smile is my favourite kind of sunshine.","A little picture, a whole lot of happiness."],
+      message:"Good morning, meri Kaju! ❤️ I hope Monday is kind to you and brings you as much happiness as you bring into my life. There's something about your smile that I genuinely cannot explain. Even when I'm having an ordinary day, just seeing you smile makes everything feel a little better. I wish I could give you a mirror that shows you what I see when I look at you. Maybe then you'd understand why your smile is one of my favourite things in this entire world. Have a beautiful day, Raja Baby. You deserve it."
+    },
+    {
+      day:"Tuesday", title:"The Way I See You", flower:"🌹", flowerName:"Red Rose",
+      popup:"A rose for the girl who is already beautiful 🌹",
+      photos:["04","09"],
+      captions:["Beautiful without even trying.","If only you could see what I see."],
+      message:"Raja Baby, I know you probably look at your pictures and notice a hundred little things, but I wish you'd notice what I notice. The way your hair falls, your expressions, that little smile, the way you carry yourself. You don't even have to try to look beautiful. You just are. And honestly, I hope you never compare yourself to anyone because there's nobody else who could be you. I wouldn't exchange my favourite Kaju for anything. 💗"
+    },
+    {
+      day:"Wednesday", title:"My Favourite Little Habit", flower:"🌷", flowerName:"Tulip",
+      popup:"A little tulip for your favourite smile 🌷",
+      photos:["12","18"],
+      captions:["This smile deserves its own frame.","My favourite view, every single time."],
+      message:"Kaju, do you know what I love? That smile of yours. Not just in photographs, but the real one — when something genuinely makes you happy and you forget everything else for a moment. I wish I could save those moments somewhere and replay them whenever I miss you. You might think it's just a smile, but for me, it can turn an entire day around. So today, I hope life gives you a thousand reasons to smile. And if it doesn't, remember that you already have someone whose world lights up just thinking about it. ❤️"
+    },
+    {
+      day:"Thursday", title:"Even on Your Not-So-Good Days", flower:"🌸", flowerName:"Cherry Blossom",
+      popup:"A soft blossom for every version of you 🌸",
+      photos:["03","11"],
+      captions:["You never have to pretend with me.","Every version of you is worth loving."],
+      message:"Meri Kaju, I don't want you to feel like you always have to be cheerful, smiley or full of energy. You can have quiet days, messy days, angry days and days when you don't feel like doing anything. I love the real you, not just the happy pictures. Please take care of yourself, eat properly, drink water and give yourself a little rest. You deserve the same kindness that you so naturally bring into my life. Raja Baby, be gentle with yourself today. 💗"
+    },
+    {
+      day:"Friday", title:"My Favourite Kind of Magic", flower:"🌼", flowerName:"Daisy",
+      popup:"A daisy for my favourite star 🌼",
+      photos:["07","13"],
+      captions:["Main character energy. Always.","Never forget your own sparkle."],
+      message:"Look at my Kaju! ❤️ I hope you wake up today remembering that you have so much to offer this world. Your little quirks, your confidence, your laughter, even that soda-bottle anger of yours — all of it makes you the person I adore. Never let one bad day, one bad comment or one difficult moment make you question your worth. I want you to chase everything you dream of and never feel that you have to become someone else to be enough. You're already my favourite person."
+    },
+    {
+      day:"Saturday", title:"My Cute Little Soda Bottle", flower:"🪻", flowerName:"Lavender",
+      popup:"A little lavender and a lot of laughter 🪻",
+      photos:["06","17"],
+      captions:["A little drama, a lot of adorable.","Please keep that laugh coming."],
+      message:"Oyeee Raja Baby! 😂 Today's official reminder: please don't spend the entire day being serious. I need at least one of those beautiful smiles, a little bit of your crazy laughter and maybe some of your legendary drama. I genuinely love how you can be so sweet one moment and turn into a full soda bottle the next. Never lose that funny, unpredictable, adorable side of yours. I hope your Saturday has good food, happy moments, zero unnecessary tension and unlimited reasons to laugh. Meri Kaju, keep shining!"
+    },
+    {
+      day:"Sunday", title:"If I Had to Choose Again", flower:"🪷", flowerName:"Lotus",
+      popup:"A little lotus for my favourite person 🪷",
+      photos:["10","15"],
+      captions:["One of my favourite memories to keep.","So grateful that my world has you in it."],
+      message:"Before this week ends, I want to remind you of something, Kaju. Among all the ordinary things that happen in life, having you in mine is something I'll never take for granted. I love your smile, your little habits, your random conversations, your expressions and all those tiny things you probably don't even realise I notice. I don't need every day to be extraordinary. Even an ordinary day feels special when it has a little bit of you in it. I hope next week is as beautiful as your heart, as cheerful as your laugh and as lovely as that smile of yours. Love you, Raja Baby. ❤️"
+    }
+  ];
+
+  const daysEl = $("dailyNoteDays");
+  const photosEl = $("dailyNotePhotos");
+  const flowerEl = $("dailyNoteFlower");
+  const popupEl = $("dailyNotePopup");
+  let active = -1;
+  let popupTimer;
+
+  days.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "daily-note-day";
+    button.textContent = item.day.slice(0,3);
+    button.setAttribute("aria-label", item.day);
+    button.addEventListener("click", () => showDay(index));
+    daysEl.appendChild(button);
+  });
+
+  function burst(item) {
+    flowerEl.replaceChildren();
+    flowerEl.textContent = item.flower;
+    flowerEl.classList.remove("bloom");
+    void flowerEl.offsetWidth;
+    flowerEl.classList.add("bloom");
+
+    const particles = [0,1,2,3,4,5,6,7,8,9,10,11];
+    particles.forEach((n) => {
+      const particle = document.createElement("span");
+      particle.className = "daily-note-particle";
+      particle.textContent = n % 3 === 0 ? "✨" : item.flower;
+      particle.style.setProperty("--angle", `${n * 30}deg`);
+      particle.style.setProperty("--distance", `${55 + (n % 4) * 17}px`);
+      flowerEl.appendChild(particle);
+      setTimeout(() => particle.remove(), 1500);
+    });
+  }
+
+  function showDay(index) {
+    active = index;
+    const item = days[index];
+
+    [...daysEl.children].forEach((button, i) => {
+      button.classList.toggle("selected", i === index);
+      button.setAttribute("aria-pressed", String(i === index));
+    });
+
+    $("dailyNoteDayLabel").textContent = `${item.day} · ${item.flowerName}`;
+    $("dailyNoteTitle").textContent = item.title;
+    $("dailyNoteMessage").textContent = item.message;
+
+    photosEl.replaceChildren();
+    item.photos.forEach((photo, i) => {
+      const figure = document.createElement("figure");
+      figure.className = "daily-note-photo";
+      figure.style.animationDelay = `${i * 160}ms`;
+      const img = document.createElement("img");
+      img.src = `assets/kaju-photo-${photo}.jpg`;
+      img.alt = `Kaju — ${item.day} memory ${i + 1}`;
+      img.loading = "lazy";
+      const caption = document.createElement("figcaption");
+      caption.textContent = item.captions[i];
+      figure.append(img, caption);
+      photosEl.appendChild(figure);
+    });
+
+    const content = $("dailyNoteContent");
+    content.classList.remove("show");
+    void content.offsetWidth;
+    content.classList.add("show");
+
+    burst(item);
+    popupEl.textContent = item.popup;
+    popupEl.classList.remove("visible");
+    void popupEl.offsetWidth;
+    popupEl.classList.add("visible");
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => popupEl.classList.remove("visible"), 2400);
+  }
+
+  function open() {
+    modal.hidden = false;
+    document.body.classList.add("overlay-open");
+    const today = new Date().getDay();
+    showDay(today === 0 ? 6 : today - 1);
+  }
+
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove("overlay-open");
+  }
+
+  openBtn.addEventListener("click", open);
+  $("dailyNoteClose").addEventListener("click", close);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) close();
+  });
+})();

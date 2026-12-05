@@ -424,3 +424,155 @@ body.night-mode .page-stage{box-shadow:0 18px 55px #05071988}
     padding: 10px 8px 14px;
   }
 }
+
+
+/* THE KAJU EDITION — A NOTE FOR YOU */
+.daily-note-overlay {
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: rgba(65, 30, 48, .68);
+  backdrop-filter: blur(9px);
+}
+.daily-note-overlay[hidden] { display: none !important; }
+.daily-note-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(92vh, 950px);
+  overflow-y: auto;
+  padding: 34px clamp(18px, 5vw, 42px);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 26px;
+  background: linear-gradient(145deg,#fff9fc,#ffe8f1 55%,#fff5fa);
+  color: #633d50;
+  text-align: center;
+  box-shadow: 0 25px 90px rgba(36,12,27,.3);
+}
+.daily-note-close {
+  position: absolute; right: 16px; top: 10px;
+  border: 0; background: transparent; color: #925c78;
+  font-size: 32px; cursor: pointer;
+}
+.daily-note-kicker {
+  color: #b77b96; font-size: 10px; letter-spacing: 3px;
+  font-weight: 700; margin-bottom: 8px;
+}
+.daily-note-panel h2 {
+  margin: 0; color: #a64f78;
+  font-family: Georgia,serif; font-size: clamp(28px,5vw,42px);
+}
+.daily-note-intro {
+  max-width: 470px; margin: 10px auto 20px;
+  color: #87677a; line-height: 1.6; font-size: 14px;
+}
+.daily-note-days {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+  margin: 18px 0 8px;
+}
+.daily-note-day {
+  border: 1px solid #efc5d7; border-radius: 30px;
+  padding: 9px 14px; background: #fffafd; color: #9c6680;
+  font: inherit; font-size: 12px; cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.daily-note-day:hover { transform: translateY(-2px); }
+.daily-note-day.selected {
+  color: white; border-color: #d982a8;
+  background: linear-gradient(135deg,#e99abc,#c9789e);
+  box-shadow: 0 5px 15px #d98eae55;
+  animation: dailyFlowerPop .4s ease;
+}
+.daily-note-flower {
+  position: relative; width: 76px; height: 64px;
+  margin: 8px auto 4px; font-size: 42px; line-height: 64px;
+}
+.daily-note-flower.bloom { animation: dailyFlowerPop .65s ease; }
+.daily-note-particle {
+  position: absolute; left: 50%; top: 50%;
+  pointer-events: none; font-size: 17px;
+  animation: dailyFlowerBurst 1.35s ease-out forwards;
+}
+.daily-note-content { opacity: 0; transform: translateY(12px); }
+.daily-note-content.show { animation: dailyNotePhotoIn .55s ease forwards; }
+.daily-note-photo-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px; margin: 8px auto 18px; max-width: 540px;
+}
+.daily-note-photo {
+  margin: 0; min-width: 0;
+  animation: dailyNotePhotoIn .65s both;
+}
+.daily-note-photo img {
+  display: block; width: 100%; height: clamp(145px,27vw,255px);
+  object-fit: cover; border-radius: 16px;
+  border: 5px solid white; box-shadow: 0 7px 22px #a85d7a25;
+}
+.daily-note-photo figcaption {
+  color: #9b6c81; font-family: Georgia,serif;
+  font-size: 12px; font-style: italic; padding: 8px 3px 0;
+}
+.daily-note-copy {
+  max-width: 610px; margin: 0 auto;
+  padding: 20px clamp(14px,4vw,28px);
+  border: 1px solid #f4d5e1; border-radius: 18px;
+  background: rgba(255,255,255,.65); text-align: left;
+}
+.daily-note-day-label {
+  color: #bd7a98; font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.daily-note-copy h3 {
+  margin: 7px 0 12px; color: #9d5274;
+  font-family: Georgia,serif; font-size: 24px;
+}
+.daily-note-copy p {
+  margin: 0; color: #715365; font-size: 14px;
+  line-height: 1.85; white-space: pre-line;
+}
+.daily-note-popup {
+  position: sticky; bottom: 4px; width: fit-content;
+  max-width: 100%; margin: 12px auto 0; padding: 10px 18px;
+  border-radius: 30px; background: #fff;
+  color: #a34f78; box-shadow: 0 5px 20px #a34f7825;
+  opacity: 0; transform: translateY(10px) scale(.94);
+  pointer-events: none; font-size: 13px;
+}
+.daily-note-popup.visible { animation: dailyNotePopup 2.4s ease both; }
+.daily-note-footer {
+  margin-top: 18px; color: #bd8aa1;
+  font-family: Georgia,serif; font-style: italic; font-size: 13px;
+}
+@keyframes dailyFlowerPop {
+  0% { transform: scale(.65); }
+  65% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes dailyFlowerBurst {
+  0% { opacity: 1; transform: translate(-50%,-50%) rotate(var(--angle)) translateY(0) scale(.7); }
+  100% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(1.15); }
+}
+@keyframes dailyNotePhotoIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dailyNotePopup {
+  0%,100% { opacity: 0; transform: translateY(10px) scale(.94); }
+  12%,82% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 560px) {
+  .daily-note-panel { padding: 30px 14px 22px; border-radius: 20px; }
+  .daily-note-days { gap: 5px; }
+  .daily-note-day { padding: 8px 10px; font-size: 11px; }
+  .daily-note-photo-grid { gap: 8px; }
+  .daily-note-photo img { height: 155px; border-width: 3px; border-radius: 12px; }
+  .daily-note-photo figcaption { font-size: 10px; }
+  .daily-note-copy p { font-size: 13px; line-height: 1.75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-note-panel *, .daily-note-panel *::before, .daily-note-panel *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
