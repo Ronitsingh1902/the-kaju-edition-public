@@ -146,3 +146,66 @@ musicBtn.addEventListener('click', async () => {
     musicBtn.setAttribute('aria-label', 'Play background song');
   }
 });
+
+// Kaju Edition — floating heart cursor trail
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .kaju-cursor-heart {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 99999;
+      pointer-events: none;
+      user-select: none;
+      font-size: 17px;
+      line-height: 1;
+      animation: kajuHeartFloat 1.15s ease-out forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes kajuHeartFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.5) rotate(-15deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(-50%, -60%) scale(1.15) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -125px) scale(.65) rotate(25deg);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  let lastX = 0;
+  let lastY = 0;
+  let lastTime = 0;
+  const hearts = ["💗", "💕", "💖", "💞", "♡"];
+
+  window.addEventListener("pointermove", (event) => {
+    const now = performance.now();
+    const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+
+    if (distance < 24 || now - lastTime < 35) return;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+    lastTime = now;
+
+    const heart = document.createElement("span");
+    heart.className = "kaju-cursor-heart";
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = `${event.clientX}px`;
+    heart.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  }, { passive: true });
+})();
