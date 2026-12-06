@@ -5,6 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#f7dce6"><meta name="description" content="A little world made just for Kaju.">
   <title>The Kaju Edition — A Birthday Magazine</title>
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kaju-universe.css">
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Welcome to Kaju's little universe">
@@ -27,7 +28,7 @@
 <div class="floating-decor" aria-hidden="true"><span>♡</span><span>✧</span><span>୨୧</span><span>♡</span><span>✦</span><span>♡</span></div><div class="rainbow-arc" aria-hidden="true"></div><div class="night-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>⋆</i><i>✦</i><i>✧</i></div><div class="app-shell">
 <header class="topbar"><a class="brand" href="#" aria-label="The Kaju Edition home"><span class="brand-mark">♡</span> THE KAJU EDITION</a>
 <div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="usGardenBtn" class="icon-btn magic-action" aria-label="Open A Garden Full of Us" title="Our memories, blooming one by one">🌷 A Garden Full of Us</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="openWhenBtn" class="icon-btn magic-action" aria-label="Open when messages" title="Little messages for every moment">💌 Open When</button>
-<button id="dailyNoteBtn" class="icon-btn magic-action" aria-label="Open A Note for You" title="Seven little reminders">🌷 A Note for You ♡</button><button id="sodaLabBtn" class="icon-btn magic-action" aria-label="Open Kaju Soda Bottle Experiment" title="A tiny science experiment">🧪 Soda Experiment</button><button id="seasonsBtn" class="icon-btn magic-action" aria-label="Open the four seasons of Kaju" title="Every season is beautiful because of you">🌍 Seasons of Kaju</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="buddyBtn" class="icon-btn magic-action" aria-label="Meet Kaju’s Little Buddy">🍓 Little Buddy</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
+<button id="dailyNoteBtn" class="icon-btn magic-action" aria-label="Open A Note for You" title="Seven little reminders">🌷 A Note for You ♡</button><button id="sodaLabBtn" class="icon-btn magic-action" aria-label="Open Kaju Soda Bottle Experiment" title="A tiny science experiment">🧪 Soda Experiment</button><button id="kajuUniverseBtn" class="icon-btn magic-action" aria-label="Enter My Kaju Universe" title="My World, My Universe, My Everything">🌌 My Kaju Universe</button><button id="seasonsBtn" class="icon-btn magic-action" aria-label="Open the four seasons of Kaju" title="Every season is beautiful because of you">🌍 Seasons of Kaju</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="buddyBtn" class="icon-btn magic-action" aria-label="Meet Kaju’s Little Buddy">🍓 Little Buddy</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
 <main><section class="reader" aria-label="Digital magazine reader">
 <button class="nav-arrow prev" id="prevBtn" aria-label="Previous page">‹</button><div class="page-stage" id="pageStage">
 <article class="mag-page cover-page" data-page="0" aria-label="Page 1, cover"><img class="full-page-image" src="assets/kaju-cover.png" alt="Original Vogue-style Kaju birthday cover"></article>
@@ -304,4 +305,54 @@
   </section>
 </div>
 
-<audio id="backgroundMusic" preload="none" loop src="assets/koi-itna-khubsurat.mp3"></audio><script src="app.js"></script></body></html>
+
+<section id="kajuUniverseModal" class="ku-overlay" hidden aria-label="My Kaju Universe">
+  <div class="ku-shell">
+    <button type="button" class="ku-close" id="kuClose" aria-label="Close universe">✕</button>
+    <div class="ku-stars" aria-hidden="true"></div>
+    <header class="ku-hero">
+      <div class="ku-orbit" aria-hidden="true">♡</div>
+      <p class="ku-eyebrow">A LITTLE PLACE BEYOND THE STARS</p>
+      <h1>My World. My Universe.<br><span>My Everything, My Kaju.</span></h1>
+      <p class="ku-intro">If I could make a universe just for you, it would still not be as beautiful as you.</p>
+      <div class="ku-mode-actions">
+        <button type="button" id="kuExplore" class="ku-primary">✧ Explore My Universe</button>
+        <button type="button" id="kuJourney" class="ku-secondary">♡ Take Me on a Journey</button>
+      </div>
+    </header>
+    <main class="ku-main">
+      <div class="ku-section-heading">
+        <p>SEVEN LITTLE WORLDS</p>
+        <h2>Choose a world, Kaju ♡</h2>
+      </div>
+      <div id="kuWorldGrid" class="ku-world-grid"></div>
+      <section id="kuPlayer" class="ku-player" hidden aria-live="polite">
+        <button type="button" id="kuBack" class="ku-back">← All worlds</button>
+        <div id="kuReveal" class="ku-reveal">
+          <div id="kuRevealIcon" class="ku-reveal-icon">🌹</div>
+          <p class="ku-reveal-kicker">A LITTLE SURPRISE FOR YOU</p>
+          <h2 id="kuRevealTitle">A world made for you</h2>
+          <p id="kuRevealText">Every little universe begins with you.</p>
+          <button type="button" id="kuRevealButton" class="ku-primary">Open this memory ✨</button>
+        </div>
+        <div id="kuVideoWrap" class="ku-video-wrap" hidden>
+          <video id="kuVideo" controls playsinline preload="metadata"></video>
+          <p id="kuVideoMessage" class="ku-video-message"></p>
+          <div id="kuSurprise" class="ku-surprise" hidden></div>
+          <button type="button" id="kuNext" class="ku-primary">Next little world →</button>
+        </div>
+      </section>
+      <section id="kuFinale" class="ku-finale" hidden>
+        <div class="ku-finale-heart">💗</div>
+        <p>MY FAVOURITE UNIVERSE</p>
+        <h2>And in every universe,<br>I'd still find you.</h2>
+        <p>Seven little windows, countless feelings, one favourite person. You, Kaju. Always you. ♡</p>
+        <button type="button" id="kuAgain" class="ku-primary">Visit our universe again ✨</button>
+      </section>
+    </main>
+    <footer class="ku-footer">Made with all my love, for my Kaju ♡</footer>
+  </div>
+</section>
+
+<audio id="backgroundMusic" preload="none" loop src="assets/koi-itna-khubsurat.mp3"></audio><script src="kaju-universe.js"></script>
+<script src="app.js"></script></body></html>
