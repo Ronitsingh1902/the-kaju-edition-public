@@ -26,7 +26,7 @@
 <div class="fantasy-floaters" aria-hidden="true"><span>🦋</span><span>🦄</span><span>🐬</span><span>🐧</span><span>🧜‍♀️</span><span>🦋</span><span>🐬</span></div>
 <div class="floating-decor" aria-hidden="true"><span>♡</span><span>✧</span><span>୨୧</span><span>♡</span><span>✦</span><span>♡</span></div><div class="rainbow-arc" aria-hidden="true"></div><div class="night-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>⋆</i><i>✦</i><i>✧</i></div><div class="app-shell">
 <header class="topbar"><a class="brand" href="#" aria-label="The Kaju Edition home"><span class="brand-mark">♡</span> THE KAJU EDITION</a>
-<div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="openWhenBtn" class="icon-btn magic-action" aria-label="Open when messages" title="Little messages for every moment">💌 Open When</button>
+<div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="usGardenBtn" class="icon-btn magic-action" aria-label="Open A Garden Full of Us" title="Our memories, blooming one by one">🌷 A Garden Full of Us</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="openWhenBtn" class="icon-btn magic-action" aria-label="Open when messages" title="Little messages for every moment">💌 Open When</button>
 <button id="dailyNoteBtn" class="icon-btn magic-action" aria-label="Open A Note for You" title="Seven little reminders">🌷 A Note for You ♡</button><button id="sodaLabBtn" class="icon-btn magic-action" aria-label="Open Kaju Soda Bottle Experiment" title="A tiny science experiment">🧪 Soda Experiment</button><button id="seasonsBtn" class="icon-btn magic-action" aria-label="Open the four seasons of Kaju" title="Every season is beautiful because of you">🌍 Seasons of Kaju</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="buddyBtn" class="icon-btn magic-action" aria-label="Meet Kaju’s Little Buddy">🍓 Little Buddy</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
 <main><section class="reader" aria-label="Digital magazine reader">
 <button class="nav-arrow prev" id="prevBtn" aria-label="Previous page">‹</button><div class="page-stage" id="pageStage">
@@ -228,6 +228,33 @@
 <p class="seasons-note" id="seasonsNote">This season is for you, because of you. You are its most beautiful part.</p>
 <div class="seasons-footer"><button type="button" class="seasons-next" id="seasonsNext">Next season →</button><button type="button" class="seasons-finale-btn" id="seasonsFinaleBtn">A little finale ✨</button></div>
 <div class="seasons-finale" id="seasonsFinale" hidden><span>🌸 ☀️ 🍂 ❄️</span><h3>All Seasons Lead to You</h3><p>The world has spring, summer, autumn and winter… but every season has its own reason to be beautiful: Kaju. Four seasons. Four beautiful worlds. One girl who makes every season special. ❤️</p></div>
+</section></div>
+
+
+<!-- GARDEN OF US FEATURE -->
+<div class="memory-overlay us-garden-overlay" id="usGardenModal" hidden role="dialog" aria-modal="true" aria-label="A Garden Full of Us">
+<section class="us-garden-card">
+<button class="overlay-close" id="usGardenClose" aria-label="Close garden">×</button>
+<div class="us-garden-petals" aria-hidden="true">🌸　✿　🌷　🦋　🌼</div>
+<p class="us-garden-kicker">A LITTLE PLACE MADE OF OUR MEMORIES</p>
+<div id="usGardenIntro" class="us-garden-intro">
+<div class="us-garden-envelope" aria-hidden="true"><span>♡</span></div>
+<h2>A Garden Full of Us</h2><p>Inside this little envelope are moments I never want to lose.</p>
+<button id="usGardenOpen" class="us-garden-primary">OPEN OUR LITTLE WORLD ♡</button>
+</div>
+<div id="usGardenMemory" class="us-garden-memory" hidden>
+<p class="us-garden-count" id="usGardenCount">MEMORY 01 / 22</p>
+<div class="us-garden-photo-frame"><img id="usGardenPhoto" src="assets/garden-photos/photo-01.jpg" alt="A memory of us"></div>
+<p class="us-garden-caption" id="usGardenCaption"></p><p class="us-garden-subcaption">One little moment. A thousand reasons to keep it. ♡</p>
+<div class="us-garden-progress"><span id="usGardenProgress"></span></div>
+<div class="us-garden-actions"><button id="usGardenPrev" class="us-garden-secondary">← Previous</button><button id="usGardenNext" class="us-garden-primary">Next memory →</button></div>
+</div>
+<div id="usGardenFinale" class="us-garden-finale" hidden>
+<p class="us-garden-kicker">EVERY PETAL HOLDS A MEMORY</p><h2>My Favourite Place Is Every Moment With You</h2>
+<p class="us-garden-final-line">I don't need a thousand flowers. I have 22 little windows into my favourite story — our story. And I'd choose every single moment with you again. ❤️</p>
+<div id="usGardenCollage" class="us-garden-collage" aria-label="Collage of our 22 memories"></div>
+<button id="usGardenReplay" class="us-garden-primary">RELIVE OUR MEMORIES ↺</button>
+</div>
 </section></div>
 
 <div class="memory-overlay surprise-overlay" id="surpriseModal" hidden role="dialog" aria-modal="true" aria-label="A surprise for Kaju"><section class="surprise-card"><button class="overlay-close" data-close="surpriseModal" aria-label="Close surprise">×</button><div class="surprise-bow">୨୧</div><p class="gallery-kicker">PSSST… A SECRET NOTE FOR YOU</p><h2 id="surpriseTitle">A tiny surprise!</h2><div class="surprise-photo-wrap"><img id="surpriseImage" src="assets/kaju-photo-01.jpg" alt="Surprise Kaju memory"></div><p id="surpriseMessage" class="surprise-message">You make ordinary moments feel like little celebrations.</p><button id="anotherSurprise" class="surprise-again">ONE MORE SURPRISE ✧</button></section></div>

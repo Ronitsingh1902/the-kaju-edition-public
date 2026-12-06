@@ -844,3 +844,191 @@ musicBtn.addEventListener('click', async () => {
  modal.addEventListener("click",e=>{if(e.target===modal)close();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close();});
 })();
+
+
+
+/* THE GARDEN FULL OF US */
+(() => {
+ const $=id=>document.getElementById(id), modal=$('usGardenModal'), trigger=$('usGardenBtn');
+ if(!modal||!trigger||modal.dataset.ready)return; modal.dataset.ready='true';
+ /* PERSONAL KAJU CAPTIONS — RONIT'S VOICE */
+  const captions=[
+  "Meri Kaju, I swear I can look at this picture a hundred times and still smile. You just have that effect on me. ❤️",
+  "You know what I like most? It's not even the place… it's that I got to be there with you.",
+  "I don't think you realise how happy these little moments make me. Bas tum saath ho, that's enough.",
+  "Look at us. One more memory I never want to forget. I wish I could go back for just five more minutes.",
+  "I love doing absolutely nothing special with you. Somehow, even that becomes my favourite day.",
+  "And this is why I keep taking pictures. I want to remember all these little versions of us.",
+  "Kaju, your smile in these pictures is dangerous. I open one photo and end up smiling at my screen like an idiot. 😂",
+  "I hope you know I'm not just collecting photos. I'm collecting moments with my favourite person.",
+  "If I could pause time anywhere, it would be in moments like this. Just you, me, and no hurry to go anywhere.",
+  "We are a little silly, sometimes chaotic, but honestly I wouldn't change our little world.",
+  "I love how a normal day becomes a story whenever you're part of it.",
+  "I may not say it perfectly every time, but I really, really love having you in my life.",
+  "This photo is proof that my favourite plan is still: spend time with Kaju. No complicated itinerary needed. ❤️",
+  "Your laugh, your expressions, your random little things… I notice them more than you think.",
+  "I hope we keep making memories like these, even when we're older and pretending we're too mature for photos. 😂",
+  "Sometimes I look at our pictures and think, how did I get this lucky to have you beside me?",
+  "You make me want to take the long way home, stay a little longer, and make one more memory.",
+  "Not every moment has to be perfect. If it's ours, it already means something to me.",
+  "I love the planned pictures, but the random ones are special too. They feel the most like us.",
+  "Meri favourite cutie, please never stop being your happy, funny, slightly dramatic self. That's my Kaju. 💗",
+  "There are 22 photos here, but so many more little moments I carry around in my head.",
+  "And after all these pictures, I still want more memories with you. Next photo, next adventure, next silly day. Always you, Kaju. ❤️"
+  ];
+ const ext=['jpg','jpg','jpg','jpg','jpg','jpg','jpg','jpg','jpeg','png','png','png','png','png','png','png','png','png','png','png','png','png'];
+ let index=0;
+ const path=n=>`assets/garden-photos/photo-${String(n+1).padStart(2,'0')}.${ext[n]}`;
+ function render(){
+  $('usGardenCount').textContent=`MEMORY ${String(index+1).padStart(2,'0')} / 22`;
+  $('usGardenPhoto').src=path(index); $('usGardenPhoto').alt=`Our memory ${index+1} of 22`;
+  $('usGardenCaption').textContent=captions[index]; $('usGardenProgress').style.width=`${(index+1)/22*100}%`;
+  $('usGardenPrev').disabled=index===0; $('usGardenNext').textContent=index===21?'See our garden ✿':'Next memory →';
+ }
+ function open(){index=0;$('usGardenIntro').hidden=false;$('usGardenMemory').hidden=true;$('usGardenFinale').hidden=true;modal.hidden=false;document.body.classList.add('overlay-open');}
+ function close(){modal.hidden=true;document.body.classList.remove('overlay-open');}
+ function finale(){
+  $('usGardenIntro').hidden=true;$('usGardenMemory').hidden=true;$('usGardenFinale').hidden=false;
+  const grid=$('usGardenCollage');
+  if(!grid.dataset.built){
+   grid.innerHTML=ext.map((e,i)=>`<button class="us-us-garden-collage-item" type="button" data-memory="${i}" aria-label="View memory ${i+1}"><img loading="lazy" src="${path(i)}" alt="Our memory ${i+1}"></button>`).join('');
+   grid.dataset.built='true';
+   grid.addEventListener('click',ev=>{const item=ev.target.closest('[data-memory]');if(!item)return;index=Number(item.dataset.memory);$('usGardenFinale').hidden=true;$('usGardenMemory').hidden=false;render();});
+  }
+ }
+ trigger.addEventListener('click',open); $('usGardenClose').addEventListener('click',close);
+ $('usGardenOpen').addEventListener('click',()=>{$('usGardenIntro').hidden=true;$('usGardenMemory').hidden=false;render();});
+ $('usGardenPrev').addEventListener('click',()=>{if(index>0){index--;render();}});
+ $('usGardenNext').addEventListener('click',()=>{if(index<21){index++;render();}else finale();});
+ $('usGardenReplay').addEventListener('click',open);
+ modal.addEventListener('click',ev=>{if(ev.target===modal)close();});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!modal.hidden)close();});
+})();
+
+
+/* GARDEN OF US — BLOOMING CELEBRATION UPGRADE */
+(() => {
+  const $ = id => document.getElementById(id);
+  const modal = $('usGardenModal');
+  const card = modal && modal.querySelector('.us-garden-card');
+  const photo = $('usGardenPhoto');
+  if (!modal || !card || !photo || modal.dataset.bloomUpgrade) return;
+  modal.dataset.bloomUpgrade = 'true';
+
+  const layer = document.createElement('div');
+  layer.className = 'us-bloom-burst-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  card.appendChild(layer);
+
+  const soundButton = document.createElement('button');
+  soundButton.type = 'button';
+  soundButton.className = 'us-bloom-sound';
+  soundButton.textContent = '♫ Sounds on';
+  soundButton.setAttribute('aria-pressed', 'true');
+  soundButton.setAttribute('aria-label', 'Turn garden sounds off');
+  const kicker = card.querySelector('.us-garden-kicker');
+  if (kicker) kicker.insertAdjacentElement('afterend', soundButton);
+  else card.appendChild(soundButton);
+
+  let soundOn = true, audioCtx = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bouquets = [
+    ['💗','💕','💖','🌸','🌷','✨','🦋'],
+    ['🌹','🌹','❤️','💞','🌺','✨','💘'],
+    ['🌼','🌻','🌸','💛','🦋','✨','🌷'],
+    ['💐','🌷','🌺','💕','💗','🌸','✨'],
+    ['🦋','🦋','💖','🌸','🌹','💞','✨'],
+    ['💝','💗','🌷','🌼','🌹','✨','💕']
+  ];
+
+  function chime() {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [659.25,783.99,987.77].forEach((freq,i) => {
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = i === 2 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i*.075);
+        gain.gain.setValueAtTime(.0001, now + i*.075);
+        gain.gain.exponentialRampToValueAtTime(.075, now + i*.075 + .018);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + i*.075 + .34);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + i*.075); osc.stop(now + i*.075 + .36);
+      });
+    } catch (_) {}
+  }
+
+  function burst(seed) {
+    const set = bouquets[Math.abs(seed) % bouquets.length];
+    layer.replaceChildren();
+    card.classList.remove('us-bloom-celebrate');
+    void card.offsetWidth;
+    card.classList.add('us-bloom-celebrate');
+    const count = reducedMotion ? 5 : 24;
+    for (let i=0; i<count; i++) {
+      const bit = document.createElement('span');
+      bit.className = 'us-bloom-particle';
+      bit.textContent = set[i % set.length];
+      bit.style.setProperty('--x', `${(Math.random()-.5)*100}vw`);
+      bit.style.setProperty('--y', `${-35-Math.random()*55}vh`);
+      bit.style.setProperty('--spin', `${Math.round(Math.random()*600-300)}deg`);
+      bit.style.setProperty('--delay', `${Math.random()*.28}s`);
+      bit.style.setProperty('--duration', `${1.5+Math.random()*1.2}s`);
+      bit.style.left = `${8+Math.random()*84}%`;
+      bit.style.top = `${28+Math.random()*42}%`;
+      layer.appendChild(bit);
+      bit.addEventListener('animationend', () => bit.remove(), {once:true});
+    }
+    chime();
+  }
+
+  function photoTransition() {
+    photo.classList.remove('us-bloom-photo-in');
+    void photo.offsetWidth;
+    photo.classList.add('us-bloom-photo-in');
+    const frame = photo.closest('.us-garden-photo-frame');
+    if (frame) {
+      frame.classList.remove('us-bloom-frame-pop');
+      void frame.offsetWidth;
+      frame.classList.add('us-bloom-frame-pop');
+    }
+  }
+
+  soundButton.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundButton.textContent = soundOn ? '♫ Sounds on' : '♪ Sounds off';
+    soundButton.setAttribute('aria-pressed', String(soundOn));
+    soundButton.setAttribute('aria-label', soundOn ? 'Turn garden sounds off' : 'Turn garden sounds on');
+    if (soundOn) chime();
+  });
+
+  $('usGardenOpen').addEventListener('click', () => burst(0));
+  $('usGardenNext').addEventListener('click', () => {
+    if (!$('usGardenMemory').hidden) {
+      const n = Number(($('usGardenCount').textContent.match(/\d+/) || [1])[0]);
+      burst(n); photoTransition();
+    }
+  });
+  $('usGardenPrev').addEventListener('click', () => { burst(4); photoTransition(); });
+  $('usGardenReplay').addEventListener('click', () => burst(5));
+
+  const collage = $('usGardenCollage');
+  if (collage) collage.addEventListener('click', () => {
+    setTimeout(() => { burst(2); photoTransition(); }, 0);
+  });
+
+  const finale = $('usGardenFinale');
+  if (finale) {
+    const observer = new MutationObserver(() => {
+      if (!finale.hidden && !modal.hidden) burst(5);
+    });
+    observer.observe(finale, {attributes:true, attributeFilter:['hidden']});
+  }
+  modal.addEventListener('click', event => {
+    if (event.target === modal) layer.replaceChildren();
+  });
+})();
