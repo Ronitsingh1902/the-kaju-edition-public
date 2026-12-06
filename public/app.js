@@ -811,3 +811,36 @@ musicBtn.addEventListener('click', async () => {
     if (event.key === "Escape" && !modal.hidden) close();
   });
 })();
+
+
+/* THE KAJU EDITION — FOUR SEASONS */
+(() => {
+ const $ = id => document.getElementById(id), modal = $("seasonsModal"), openBtn = $("seasonsBtn");
+ if (!modal || !openBtn || modal.dataset.ready) return;
+ modal.dataset.ready = "true";
+ const seasons = [
+  {id:"spring",photo:"assets/kaju-autumn.png",alt:"Kaju with a bouquet of roses",stamp:"SPRING • THE SEASON OF HER",title:"The Season of Her 🌸",compliment:"Spring doesn't make the world beautiful. It simply arrives because someone as beautiful as you belongs in it.",note:"This season is for you, because of you. You are its most beautiful part.",weather:["🌸","🦋","🌷","✿"]},
+  {id:"summer",photo:"assets/kaju-summer.jpg",alt:"Kaju in her striped outfit",stamp:"SUMMER • THE SEASON OF SUNSHINE",title:"The Season of Sunshine ☀️",compliment:"The sun may brighten the world, but you are its most beautiful sunshine. This summer feels brighter simply because you are in it.",note:"This summer is yours. The sunshine has a favourite reason to shine: you.",weather:["☀️","✨","🌻","✦"]},
+  {id:"autumn",photo:"assets/kaju-photo-14.jpg",alt:"Kaju smiling in a pink outfit",stamp:"AUTUMN • THE SEASON OF MAGIC",title:"The Season of Magic 🍂",compliment:"Every leaf has its own beauty, but this season has its most beautiful masterpiece: you.",note:"Even the golden leaves know they are sharing the season with someone who shines brighter.",weather:["🍂","🍁","✨","🍃"]},
+  {id:"winter",photo:"assets/kaju-spring.jpg",alt:"Kaju in her blue outfit",stamp:"WINTER • THE SEASON OF WARMTH",title:"The Season of Warmth ❄️",compliment:"Even the coldest winter feels warm when the most beautiful part of it is you.",note:"The world may be covered in snow, but you are the warmth this season was waiting for.",weather:["❄️","❅","✧","❄️"]}
+ ];
+ let current = 0;
+ function render(index) {
+  current = (index + seasons.length) % seasons.length; const s = seasons[current];
+  $("seasonsPanel").dataset.season = s.id; $("seasonsPhoto").src = s.photo; $("seasonsPhoto").alt = s.alt;
+  $("seasonsStamp").textContent = s.stamp; $("seasonsSeasonLabel").textContent = s.stamp;
+  $("seasonsTitle").textContent = s.title; $("seasonsCompliment").textContent = s.compliment; $("seasonsNote").textContent = s.note;
+  $("seasonsWeather").innerHTML = s.weather.map((v,i)=>`<span class="season-particle particle-${i+1}" aria-hidden="true">${v}</span>`).join("");
+  $("seasonsNext").textContent = current === 3 ? "Back to spring ↺" : "Next season →";
+  $("seasonsFinale").hidden = true;
+  document.querySelectorAll(".season-tab").forEach(t=>{const active=t.dataset.seasonChoice===s.id;t.classList.toggle("active",active);t.setAttribute("aria-pressed",String(active));});
+ }
+ function open(){render(0);modal.hidden=false;document.body.classList.add("overlay-open");}
+ function close(){modal.hidden=true;document.body.classList.remove("overlay-open");}
+ openBtn.addEventListener("click",open); $("seasonsClose").addEventListener("click",close);
+ $("seasonsNext").addEventListener("click",()=>render(current+1));
+ $("seasonsFinaleBtn").addEventListener("click",()=>{$("seasonsFinale").hidden=false;$("seasonsFinale").scrollIntoView({behavior:"smooth",block:"nearest"});});
+ document.querySelectorAll(".season-tab").forEach(t=>t.addEventListener("click",()=>render(seasons.findIndex(s=>s.id===t.dataset.seasonChoice))));
+ modal.addEventListener("click",e=>{if(e.target===modal)close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close();});
+})();
