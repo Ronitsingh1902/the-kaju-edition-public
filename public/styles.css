@@ -576,3 +576,162 @@ body.night-mode .page-stage{box-shadow:0 18px 55px #05071988}
     transition-duration: .01ms !important;
   }
 }
+
+
+/* THE KAJU EDITION — SODA BOTTLE EXPERIMENT */
+.soda-lab-overlay {
+  z-index: 1250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(55, 27, 49, .72);
+  backdrop-filter: blur(10px);
+}
+.soda-lab-overlay[hidden] { display: none !important; }
+.soda-lab-panel {
+  position: relative;
+  width: min(650px, 100%);
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 30px clamp(16px,4vw,34px);
+  border: 1px solid #fff;
+  border-radius: 26px;
+  background: linear-gradient(155deg,#fffaff,#ffe9f2 58%,#fff6df);
+  color: #70485d;
+  text-align: center;
+  box-shadow: 0 25px 90px rgba(30,10,25,.35);
+}
+.soda-lab-close {
+  position: absolute; top: 10px; right: 15px;
+  border: 0; background: transparent; color: #9c6b83;
+  font-size: 31px; cursor: pointer;
+}
+.soda-lab-kicker {
+  color: #c17d9d; font-size: 10px; font-weight: 800;
+  letter-spacing: 2.5px; margin: 4px 25px 8px;
+}
+.soda-lab-panel h2 {
+  margin: 0; color: #a6537d;
+  font: 700 clamp(24px,4vw,34px)/1.2 Georgia,serif;
+}
+.soda-lab-intro {
+  max-width: 450px; margin: 10px auto 14px;
+  color: #927286; font-size: 13px; line-height: 1.5;
+}
+.soda-lab-scene {
+  position: relative; height: 190px; margin: 8px auto 12px;
+  overflow: hidden; border-radius: 20px;
+  background: linear-gradient(180deg,#fceefa,#fce2ee 60%,#f8d9e9);
+  border: 1px solid #f5d3e3;
+}
+.soda-lab-cloud { position: absolute; top: 8px; left: 16px; font-size: 34px; opacity: .7; }
+.soda-bottle {
+  position: absolute; left: 50%; top: 22px;
+  width: 104px; height: 148px; transform: translateX(-50%);
+  transition: filter .3s;
+}
+.soda-bottle-cap {
+  position: absolute; top: 0; left: 39px; width: 27px; height: 12px;
+  border-radius: 5px 5px 2px 2px; background: #d889aa;
+  border: 2px solid #fff0f7;
+}
+.soda-bottle-neck {
+  position: absolute; top: 10px; left: 34px; width: 37px; height: 27px;
+  border: 3px solid #fff; border-bottom: 0;
+  background: linear-gradient(90deg,#ffd9e8aa,#fff9);
+}
+.soda-bottle-body {
+  position: absolute; top: 34px; left: 5px; width: 94px; height: 112px;
+  overflow: hidden; border: 4px solid #fff;
+  border-radius: 22px 22px 25px 25px;
+  background: linear-gradient(100deg,#f5a9cb99,#fff8 40%,#ee8dbb99);
+  box-shadow: inset 0 0 15px #fff,0 8px 18px #b9698a35;
+}
+.soda-bottle-label {
+  position: absolute; z-index: 2; top: 35px; left: 8px; right: 8px;
+  padding: 7px 2px; border-radius: 8px;
+  background: #fff4fae8; color: #bd6790;
+  font: 800 13px/1.15 Georgia,serif; letter-spacing: 1px;
+}
+.soda-bottle-label small { font: 700 7px Arial,sans-serif; letter-spacing: 1px; }
+.soda-bubbles { position: absolute; inset: 0; }
+.soda-bubbles i {
+  position: absolute; bottom: -12px; width: 7px; height: 7px;
+  border: 1px solid #fff; border-radius: 50%;
+  background: #fff9; animation: sodaBubbleRise 2.6s infinite ease-in;
+}
+.soda-bubbles i:nth-child(1) { left: 10%; animation-delay: .1s; }
+.soda-bubbles i:nth-child(2) { left: 25%; animation-delay: 1s; }
+.soda-bubbles i:nth-child(3) { left: 42%; animation-delay: .4s; }
+.soda-bubbles i:nth-child(4) { left: 58%; animation-delay: 1.4s; }
+.soda-bubbles i:nth-child(5) { left: 74%; animation-delay: .7s; }
+.soda-bubbles i:nth-child(6) { left: 88%; animation-delay: 1.8s; }
+.soda-bubbles i:nth-child(7) { left: 34%; animation-delay: 2s; }
+.soda-bubbles i:nth-child(8) { left: 67%; animation-delay: 2.3s; }
+.soda-lab-sparkles {
+  position: absolute; bottom: 12px; right: 15px;
+  font-size: 19px; letter-spacing: 5px;
+}
+.soda-golden-heart {
+  display: none; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 64px; filter: drop-shadow(0 0 18px #f5bd45);
+}
+.soda-lab-scene[data-mood="gold"] .soda-golden-heart {
+  display: block; animation: sodaGoldReveal 1.2s ease both;
+}
+.soda-lab-scene[data-mood="gold"] .soda-bottle { opacity: .22; }
+.soda-lab-scene[data-mood="gold"] { background: linear-gradient(135deg,#fff4ce,#ffe8f2,#fff8dd); }
+.soda-lab-scene[data-mood="peak"] { background: linear-gradient(180deg,#ffe6ed,#ffc4d9); }
+.soda-bottle.shake { animation: sodaShake .25s infinite; }
+.soda-bottle.erupt .soda-bottle-body { box-shadow: 0 0 25px #f39abb, inset 0 0 20px #fff; }
+.soda-lab-scene[data-mood="cooling"] { background: linear-gradient(180deg,#f4f3ff,#e5f3ff); }
+.soda-lab-scene[data-mood="cooling"] .soda-bottle { animation: sodaSettle 2.3s ease both; }
+.soda-lab-scene[data-mood="gold"] .soda-lab-sparkles { color: #d49a32; }
+.soda-stage-change { animation: sodaSceneIn .35s ease; }
+.soda-pressure-card {
+  padding: 12px 15px; border-radius: 14px;
+  background: #fff9fc; border: 1px solid #f4d7e4;
+}
+.soda-pressure-label { display: flex; justify-content: space-between; color: #a65d7e; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.soda-pressure-label strong { font-size: 13px; }
+.soda-pressure-track { height: 12px; margin: 9px 0 5px; overflow: hidden; border-radius: 20px; background: #f4dce7; }
+#sodaPressureFill {
+  width: 0; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg,#f2b4cf,#ed8a9f,#d85c7b);
+  transition: width .7s ease;
+}
+.soda-pressure-scale { display: flex; justify-content: space-between; color: #b58b9f; font-size: 9px; }
+.soda-stage-count { margin-top: 16px; color: #c17c9c; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.soda-lab-panel h3 { margin: 6px 0; color: #a6537d; font: 700 23px Georgia,serif; }
+.soda-stage-message {
+  max-width: 500px; min-height: 56px; margin: 8px auto 16px;
+  color: #79596d; font-size: 13px; line-height: 1.7;
+}
+.soda-lab-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; }
+.soda-action-btn,.soda-reset-btn {
+  border: 0; border-radius: 25px; padding: 12px 19px;
+  cursor: pointer; font: 700 12px Arial,sans-serif;
+}
+.soda-action-btn { color: white; background: linear-gradient(135deg,#df8caf,#b86e96); box-shadow: 0 5px 15px #c57b9c44; }
+.soda-action-btn:disabled { opacity: .7; cursor: default; }
+.soda-reset-btn { color: #a66b86; background: #fff; border: 1px solid #f0cddd; }
+.soda-lab-footnote { margin: 16px 0 0; color: #b28b9f; font: italic 11px Georgia,serif; }
+@keyframes sodaBubbleRise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-125px) scale(1.2); opacity: 0; } }
+@keyframes sodaShake { 0%,100% { margin-left: -3px; } 50% { margin-left: 3px; } }
+@keyframes sodaGoldReveal { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(-25deg); } 70% { opacity: 1; transform: translate(-50%,-50%) scale(1.25) rotate(8deg); } 100% { transform: translate(-50%,-50%) scale(1) rotate(0); } }
+@keyframes sodaSettle { 0% { transform: translateX(-50%) rotate(5deg); } 100% { transform: translateX(-50%) rotate(0); } }
+@keyframes sodaSceneIn { from { opacity: .65; } to { opacity: 1; } }
+@media (max-width: 520px) {
+  .soda-lab-panel { padding: 27px 14px 20px; border-radius: 20px; }
+  .soda-lab-scene { height: 175px; }
+  .soda-stage-message { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soda-lab-panel *, .soda-lab-panel *::before, .soda-lab-panel *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

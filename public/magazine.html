@@ -27,7 +27,7 @@
 <div class="floating-decor" aria-hidden="true"><span>♡</span><span>✧</span><span>୨୧</span><span>♡</span><span>✦</span><span>♡</span></div><div class="rainbow-arc" aria-hidden="true"></div><div class="night-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>⋆</i><i>✦</i><i>✧</i></div><div class="app-shell">
 <header class="topbar"><a class="brand" href="#" aria-label="The Kaju Edition home"><span class="brand-mark">♡</span> THE KAJU EDITION</a>
 <div class="top-actions"><span id="pageCounter" class="counter">01 / 12</span><button id="gardenBtn" class="icon-btn magic-action" aria-label="Open the magic garden" title="Magic garden">🦋 Garden</button><button id="wishBtn" class="icon-btn magic-action" aria-label="Make a wish" title="Wish upon a star">☆ Wish</button><button id="galleryBtn" class="icon-btn magic-action" aria-label="Open Kaju memories gallery" title="Kaju memories">♡ Gallery</button><button id="openWhenBtn" class="icon-btn magic-action" aria-label="Open when messages" title="Little messages for every moment">💌 Open When</button>
-<button id="dailyNoteBtn" class="icon-btn magic-action" aria-label="Open A Note for You" title="Seven little reminders">🌷 A Note for You ♡</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="buddyBtn" class="icon-btn magic-action" aria-label="Meet Kaju’s Little Buddy">🍓 Little Buddy</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
+<button id="dailyNoteBtn" class="icon-btn magic-action" aria-label="Open A Note for You" title="Seven little reminders">🌷 A Note for You ♡</button><button id="sodaLabBtn" class="icon-btn magic-action" aria-label="Open Kaju Soda Bottle Experiment" title="A tiny science experiment">🧪 Soda Experiment</button><button id="loveLetterBtn" class="icon-btn magic-action" aria-label="Open a secret love letter for Kaju" title="A letter from me">💌 Letter</button><button id="surpriseBtn" class="icon-btn magic-action" aria-label="Reveal a surprise for Kaju" title="A little surprise">✧ Surprise</button><button id="buddyBtn" class="icon-btn magic-action" aria-label="Meet Kaju’s Little Buddy">🍓 Little Buddy</button><button id="soundBtn" class="icon-btn" aria-label="Turn cute page sounds on" title="Cute page sounds: off">♫</button><button id="musicBtn" class="icon-btn" aria-label="Play background song" title="Play background song">♪ Music</button><button id="themeBtn" class="icon-btn" aria-label="Switch day and night theme" title="Switch day and night">☾ Night</button><button id="installBtn" class="install-btn">Install app</button></div></header>
 <main><section class="reader" aria-label="Digital magazine reader">
 <button class="nav-arrow prev" id="prevBtn" aria-label="Previous page">‹</button><div class="page-stage" id="pageStage">
 <article class="mag-page cover-page" data-page="0" aria-label="Page 1, cover"><img class="full-page-image" src="assets/kaju-cover.png" alt="Original Vogue-style Kaju birthday cover"></article>
@@ -169,6 +169,48 @@
     <div class="daily-note-popup" id="dailyNotePopup" role="status"></div>
     <div class="daily-note-footer">Always remember how loved you are. ♡</div>
   </div>
+</div>
+
+
+<div class="memory-overlay soda-lab-overlay" id="sodaLabModal" hidden>
+  <section class="soda-lab-panel" role="dialog" aria-modal="true" aria-labelledby="sodaLabHeading">
+    <button class="soda-lab-close" id="sodaLabClose" aria-label="Close experiment">×</button>
+    <div class="soda-lab-kicker">THE KAJU EDITION PRESENTS</div>
+    <h2 id="sodaLabHeading">The Kaju Soda Bottle Experiment 🧪</h2>
+    <p class="soda-lab-intro">A very serious scientific investigation into one very adorable soda bottle.</p>
+
+    <div class="soda-lab-scene" id="sodaLabScene">
+      <div class="soda-lab-cloud">☁️</div>
+      <div class="soda-bottle" id="sodaBottle">
+        <div class="soda-bottle-cap"></div>
+        <div class="soda-bottle-neck"></div>
+        <div class="soda-bottle-body">
+          <div class="soda-bottle-label">KAJU<br><small>EXTRA FIZZY</small></div>
+          <div class="soda-bubbles" id="sodaBubbles">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <div class="soda-lab-sparkles" id="sodaLabSparkles">✨ 💗 ✨</div>
+      <div class="soda-golden-heart" id="sodaGoldenHeart" aria-hidden="true">💛</div>
+    </div>
+
+    <div class="soda-pressure-card">
+      <div class="soda-pressure-label"><span>PRESSURE METER</span><strong id="sodaPressureText">0%</strong></div>
+      <div class="soda-pressure-track"><div id="sodaPressureFill"></div></div>
+      <div class="soda-pressure-scale"><span>Calm</span><span>Fizzy</span><span>Maximum!</span></div>
+    </div>
+
+    <div class="soda-stage-count" id="sodaStageCount">STAGE 1 OF 7</div>
+    <h3 id="sodaStageTitle">Peaceful Kaju 🌸</h3>
+    <p class="soda-stage-message" id="sodaStageMessage">The bottle is calm. A few tiny bubbles are floating around. All is well in the little laboratory.</p>
+
+    <div class="soda-lab-controls">
+      <button id="sodaActionBtn" class="soda-action-btn">Start the experiment ✨</button>
+      <button id="sodaResetBtn" class="soda-reset-btn">Reset experiment ↻</button>
+    </div>
+    <p class="soda-lab-footnote">A playful little metaphor. Feelings are allowed; every heart deserves kindness. ♡</p>
+  </section>
 </div>
 
 <div class="memory-overlay surprise-overlay" id="surpriseModal" hidden role="dialog" aria-modal="true" aria-label="A surprise for Kaju"><section class="surprise-card"><button class="overlay-close" data-close="surpriseModal" aria-label="Close surprise">×</button><div class="surprise-bow">୨୧</div><p class="gallery-kicker">PSSST… A SECRET NOTE FOR YOU</p><h2 id="surpriseTitle">A tiny surprise!</h2><div class="surprise-photo-wrap"><img id="surpriseImage" src="assets/kaju-photo-01.jpg" alt="Surprise Kaju memory"></div><p id="surpriseMessage" class="surprise-message">You make ordinary moments feel like little celebrations.</p><button id="anotherSurprise" class="surprise-again">ONE MORE SURPRISE ✧</button></section></div>

@@ -685,3 +685,129 @@ musicBtn.addEventListener('click', async () => {
     if (event.key === "Escape" && !modal.hidden) close();
   });
 })();
+
+
+/* THE KAJU EDITION — SODA BOTTLE EXPERIMENT */
+(() => {
+  const $ = id => document.getElementById(id);
+  const modal = $("sodaLabModal");
+  const openBtn = $("sodaLabBtn");
+  if (!modal || !openBtn || modal.dataset.ready) return;
+  modal.dataset.ready = "true";
+
+  const stages = [
+    {
+      title: "Peaceful Kaju 🌸",
+      message: "The bottle is calm. A few tiny bubbles are floating around. All is well in the little laboratory.",
+      pressure: 0, mood: "calm", action: "Start the experiment ✨"
+    },
+    {
+      title: "A Tiny Bit Irritated 😤",
+      message: "Oh! Something has caused a little fizz. The bubbles are waking up. Our scientist has noticed the first signs of soda-bottle energy.",
+      pressure: 20, mood: "mild", action: "Add a little pressure 🫧"
+    },
+    {
+      title: "Fizz Is Building 🥤",
+      message: "The bubbles are rising faster! The pressure meter is climbing. Lab assistants are advised to keep their eyebrows safe.",
+      pressure: 42, mood: "fizzy", action: "Increase the pressure 🧪"
+    },
+    {
+      title: "Soda Bottle Activated! 🌋",
+      message: "BUBBLE ALERT! The bottle is shaking, the fizz is getting louder and the laboratory is officially on high alert.",
+      pressure: 72, mood: "shaking", action: "One more click?! 🚨"
+    },
+    {
+      title: "ANGER PEAK! 🚨",
+      message: "MAXIMUM FIZZ DETECTED! The soda bottle has reached its dramatic peak. Scientists recommend giving the bottle a little space and letting the bubbles settle.",
+      pressure: 100, mood: "peak", action: "Let it cool down 💗"
+    },
+    {
+      title: "Cooling Down ❄️",
+      message: "The fizz is settling. The pressure is falling. The clouds are clearing and the laboratory is becoming peaceful again...",
+      pressure: 28, mood: "cooling", action: "Cooling down..."
+    },
+    {
+      title: "A 24K GOLD HEART 💛",
+      message: "And here is the sweetest discovery: after all the fizz settles, we find a heart as pure as 24K gold. She knows she doesn't want to hold on to anger because her heart is full of kindness. Her feelings matter, her softness is beautiful, and her golden heart shines brighter than any little storm. ❤️",
+      pressure: 0, mood: "gold", action: "Experiment complete ✨"
+    }
+  ];
+
+  let stage = 0;
+  let coolingTimer = null;
+
+  function renderStage(index) {
+    stage = index;
+    const item = stages[index];
+    const scene = $("sodaLabScene");
+
+    scene.dataset.mood = item.mood;
+    $("sodaStageCount").textContent = `STAGE ${index + 1} OF 7`;
+    $("sodaStageTitle").textContent = item.title;
+    $("sodaStageMessage").textContent = item.message;
+    $("sodaPressureText").textContent = `${item.pressure}%`;
+    $("sodaPressureFill").style.width = `${item.pressure}%`;
+    $("sodaActionBtn").textContent = item.action;
+    $("sodaActionBtn").disabled = index === 5;
+
+    $("sodaGoldenHeart").setAttribute("aria-hidden", String(index !== 6));
+    $("sodaGoldenHeart").textContent = index === 6 ? "💛" : "";
+
+    $("sodaBottle").classList.toggle("erupt", index === 4);
+    $("sodaBottle").classList.toggle("shake", index === 3 || index === 4);
+    $("sodaBottle").classList.toggle("settled", index === 6);
+    $("sodaLabSparkles").textContent =
+      index === 6 ? "✨ 🌟 ✨ 💛 ✨" :
+      index === 4 ? "💥 ✨ 💥 ✨" :
+      index === 5 ? "❄️ ✨ 💗" : "✨ 💗 ✨";
+
+    scene.classList.remove("soda-stage-change");
+    void scene.offsetWidth;
+    scene.classList.add("soda-stage-change");
+  }
+
+  function advance() {
+    if (stage < 4) {
+      renderStage(stage + 1);
+      return;
+    }
+    if (stage === 4) {
+      renderStage(5);
+      clearTimeout(coolingTimer);
+      coolingTimer = setTimeout(() => renderStage(6), 2400);
+    }
+  }
+
+  function open() {
+    clearTimeout(coolingTimer);
+    modal.hidden = false;
+    document.body.classList.add("overlay-open");
+    renderStage(0);
+  }
+
+  function close() {
+    clearTimeout(coolingTimer);
+    modal.hidden = true;
+    document.body.classList.remove("overlay-open");
+  }
+
+  openBtn.addEventListener("click", open);
+  $("sodaLabClose").addEventListener("click", close);
+  $("sodaActionBtn").addEventListener("click", () => {
+    if (stage === 6) {
+      renderStage(0);
+    } else if (stage !== 5) {
+      advance();
+    }
+  });
+  $("sodaResetBtn").addEventListener("click", () => {
+    clearTimeout(coolingTimer);
+    renderStage(0);
+  });
+  modal.addEventListener("click", event => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) close();
+  });
+})();
